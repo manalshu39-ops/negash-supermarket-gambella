@@ -121,6 +121,7 @@
     .mini-btn { padding: 5px 9px; min-height: 34px; font-size: 0.82rem; }
     .shift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
     .shift-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+    .report th, .report td { padding: 8px 4px; font-size: 0.8rem; }
     .shift-box strong { display: block; font-size: 1.05rem; margin-top: 3px; }
     @media print {
       body { background: #fff; color: #000; }
@@ -298,7 +299,8 @@
 
     <section class="card" id="shiftPanel">
       <h2 id="shiftTitle">የሺፍት ማጠቃለያ እና መዝጊያ</h2>
-      <div class="shift-grid" id="shiftSummary"></div>
+      <div id="shiftSummary"></div>
+      <div id="lastShift" style="margin-top:14px;"></div>
       <div class="row-form">
         <button class="amber" onclick="closeShift()" id="btnCloseShift">ሺፍት ዝጋ (Z-Report)</button>
         <div class="msg" id="shiftMsg" role="status"></div>
@@ -307,6 +309,9 @@
 
     <section class="card" id="creditPanel">
       <h2 id="creditTitle">የደንበኛ ዕዳ መዝገብ</h2>
+      <div class="row-form" style="margin:0 0 8px;">
+        <label class="field"><span id="lblRepayMethod"></span><select id="repayMethod"></select></label>
+      </div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -325,6 +330,9 @@
 
     <section class="card" id="salesLogPanel">
       <h2 id="logTitle"></h2>
+      <div class="row-form" id="refundRow" style="margin:0 0 8px;">
+        <label class="field"><span id="lblRefundMethod"></span><select id="refundMethod"></select></label>
+      </div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -426,6 +434,7 @@
       salesLog: [],
       credits: [],
       shiftCloses: [],
+      cashMoves: [],
       items: [
         { id: 1, am: 'ሩዝ (25kg)', en: 'Rice (25kg)', price: 2400, qty: 18 },
         { id: 2, am: 'ዘይት (5L)', en: 'Cooking Oil (5L)', price: 1150, qty: 24 },
@@ -449,7 +458,12 @@
         customerPh: 'የደንበኛ ስም (ለዕዳ)',
         payCash: 'ጥሬ ገንዘብ (Cash)', payTele: 'TeleBirr', payCbe: 'CBE Birr', payCredit: 'ዕዳ (Credit)',
         shiftTitle: 'የሺፍት ማጠቃለያ እና መዝጊያ', closeShift: 'ሺፍት ዝጋ (Z-Report)',
-        shiftClosed: 'ሺፍት ተዘግቷል ({count} ሪፖርት ተመዝግቧል)።',
+        lastClose: 'የመጨረሻው የሺፍት መዝጊያ',
+        repayMethod: 'የዕዳ ክፍያ ዘዴ', chooseMethod: 'መጀመሪያ የክፍያ ዘዴ ይምረጡ።', choose: '— ይምረጡ —',
+        repayConfirm: '{name} {amount} ETB በ{method} ከፍሏል። ይመዝገብ?',
+        refundMethod: 'የተመላሽ ገንዘብ ዘዴ (ለVoid)', sameMethod: 'እንደተከፈለበት', refundConfirm: '{amount} ETB በ{method} ለደንበኛው ይመለስ?',
+        colSales: 'ሽያጭ', colRepaid: 'የዕዳ ክፍያ', colRefund: 'ተመላሽ', colNet: 'የተጣራ',
+        drawer: 'በመሳቢያ ሊኖር የሚገባ ጥሬ ገንዘብ (መነሻ ሳይጨምር)', creditSales: 'የዱቤ ሽያጭ', shiftClosed: 'ሺፍት ተዘግቷል ({count} ሪፖርት ተመዝግቧል)።',
         voidBtn: 'ሰርዝ (Void)', voidedBadge: 'ተሰርዟል (Void)', voidPrompt: 'የVoid ምክንያት ያስገቡ (ለምሳሌ፡ የተሳሳተ እቃ/ብዛት)፡',
         voidNeedReason: 'እባክዎ የVoid ምክንያት ያስገቡ።', voidDone: 'ሽያጩ በVoid ተመዝግቦ ክምችት ተመልሷል።',
         creditTitle: 'የደንበኛ ዕዳ መዝገብ', credName: 'ደንበኛ', credAmt: 'ቀሪ ዕዳ (ETB)', credStatus: 'ሁኔታ',
@@ -487,7 +501,12 @@
         customerPh: 'Customer name (for credit)',
         payCash: 'Cash', payTele: 'TeleBirr', payCbe: 'CBE Birr', payCredit: 'Credit',
         shiftTitle: 'Shift Summary & Close', closeShift: 'Close Shift (Z-Report)',
-        shiftClosed: 'Shift closed ({count} report(s) saved).',
+        lastClose: 'Last shift close',
+        repayMethod: 'Repayment method', chooseMethod: 'Choose the repayment method first.', choose: '— Choose —',
+        repayConfirm: 'Record {amount} ETB repaid by {name} via {method}?',
+        refundMethod: 'Refund method (for voids)', sameMethod: 'Same as payment', refundConfirm: 'Refund {amount} ETB to the customer via {method}?',
+        colSales: 'Sales', colRepaid: 'Repaid', colRefund: 'Refunds', colNet: 'Net',
+        drawer: 'Expected cash in drawer (excl. opening float)', creditSales: 'Credit sales', shiftClosed: 'Shift closed ({count} report(s) saved).',
         voidBtn: 'Void', voidedBadge: 'Voided', voidPrompt: 'Enter reason for void (e.g., wrong item/qty):',
         voidNeedReason: 'Please enter a void reason.', voidDone: 'Sale voided and stock restored.',
         creditTitle: 'Customer Credit Ledger', credName: 'Customer', credAmt: 'Balance (ETB)', credStatus: 'Status',
@@ -533,6 +552,7 @@
       s.salesLog = Array.isArray(s.salesLog) ? s.salesLog : [];
       s.credits = Array.isArray(s.credits) ? s.credits : [];
       s.shiftCloses = Array.isArray(s.shiftCloses) ? s.shiftCloses : [];
+      s.cashMoves = Array.isArray(s.cashMoves) ? s.cashMoves : [];
       s.salesTotal = Number(s.salesTotal) || 0;
       return s;
     }
@@ -596,6 +616,16 @@
       if (reason === null) return;
       const cleanReason = reason.trim();
       if (!cleanReason) { alert(tr().voidNeedReason); return; }
+      const cred = state.credits.find(c => c.saleId === sale.id);
+      const collected = sale.payMethod !== 'Credit' || !!(cred && cred.paid);
+      let refundBy = '';
+      if (collected) {
+        const original = sale.payMethod === 'Credit' ? (cred.paidMethod || 'Cash') : (sale.payMethod || 'Cash');
+        refundBy = $('refundMethod').value || original;
+        if (!confirm(tr().refundConfirm.replace('{amount}', money(sale.total)).replace('{method}', payLabel(refundBy)))) return;
+        addCashMove('refund', refundBy, sale.total, { saleId: sale.id, customer: sale.customer });
+        sale.refundMethod = refundBy;
+      }
       sale.voided = true;
       sale.voidReason = cleanReason;
       const item = state.items.find(x => x.id === sale.itemId);
@@ -603,37 +633,72 @@
       if (sale.payMethod !== 'Credit') {
         state.salesTotal = Math.max(0, round2(state.salesTotal - sale.total));
       } else {
-        const cred = state.credits.find(c => c.saleId === sale.id && !c.paid);
-        if (cred) { cred.paid = true; cred.balance = 0; }
+        if (cred && cred.paid) state.salesTotal = Math.max(0, round2(state.salesTotal - sale.total));
+        else if (cred) { cred.paid = true; cred.balance = 0; }
       }
+      $('refundMethod').value = '';
       saveState();
       render();
       showMsg('shiftMsg', tr().voidDone);
     }
 
+    const METHODS = ['Cash', 'TeleBirr', 'CBE Birr'];
+
+    // Money in and out since the last close. A sale voided with a refund stays in
+    // "sales" and is taken off again under "refunds", so the drawer balances.
+    function shiftReport() {
+      const last = state.shiftCloses[0];
+      const since = last ? Date.parse(last.at) : 0;
+      const sales = state.salesLog.filter(s => Date.parse(s.at) > since && (!s.voided || s.refundMethod));
+      const moves = state.cashMoves.filter(m => Date.parse(m.at) > since);
+      const sum = (list, key) => round2(list.reduce((a, b) => a + b[key], 0));
+      const methods = {};
+      METHODS.forEach(m => {
+        const sold = sum(sales.filter(s => (s.payMethod || 'Cash') === m), 'total');
+        const repaid = sum(moves.filter(x => x.type === 'repayment' && x.method === m), 'amount');
+        const refunded = sum(moves.filter(x => x.type === 'refund' && x.method === m), 'amount');
+        methods[m] = { sold, repaid, refunded, net: round2(sold + repaid - refunded) };
+      });
+      return { methods, credit: sum(sales.filter(s => s.payMethod === 'Credit' && !s.voided), 'total') };
+    }
+
     function closeShift() {
-      const active = state.salesLog.filter(s => !s.voided);
-      const sumBy = m => round2(active.filter(s => (s.payMethod || 'Cash') === m).reduce((a, b) => a + b.total, 0));
-      const report = {
+      const r = shiftReport();
+      state.shiftCloses.unshift({
         id: 'Z' + Date.now().toString(36).toUpperCase(),
         at: new Date().toISOString(),
-        cash: sumBy('Cash'),
-        telebirr: sumBy('TeleBirr'),
-        cbe: sumBy('CBE Birr'),
-        credit: sumBy('Credit'),
+        cash: r.methods['Cash'].sold,
+        telebirr: r.methods['TeleBirr'].sold,
+        cbe: r.methods['CBE Birr'].sold,
+        credit: r.credit,
+        methods: r.methods,
         openCredit: openCreditTotal()
-      };
-      state.shiftCloses.unshift(report);
+      });
       saveState();
+      render();
       showMsg('shiftMsg', tr().shiftClosed.replace('{count}', state.shiftCloses.length));
+    }
+
+    function addCashMove(type, method, amount, sale) {
+      state.cashMoves.unshift({
+        id: 'M' + Date.now().toString(36).toUpperCase() + state.cashMoves.length,
+        at: new Date().toISOString(), type, method, amount,
+        saleId: sale.saleId, customer: sale.customer || ''
+      });
     }
 
     function settleCredit(id) {
       const c = state.credits.find(x => x.id === id);
       if (!c || c.paid) return;
+      const method = $('repayMethod').value;
+      if (!METHODS.includes(method)) { alert(tr().chooseMethod); return; }
+      if (!confirm(tr().repayConfirm.replace('{name}', c.customer).replace('{amount}', money(c.balance)).replace('{method}', payLabel(method)))) return;
+      addCashMove('repayment', method, c.balance, c);
+      c.paidMethod = method;
       c.paid = true;
       state.salesTotal = round2(state.salesTotal + c.balance);
       c.balance = 0;
+      $('repayMethod').value = '';
       saveState();
       render();
     }
@@ -766,19 +831,29 @@
     function toggleLowOnly() { lowOnly = !lowOnly; renderInventory(); }
     function showMore() { logLimit += PAGE_SIZE; render(); }
 
+    function reportHtml(methods, credit) {
+      const t = tr();
+      const rows = METHODS.map(m => {
+        const v = methods[m];
+        return `<tr><td>${esc(payLabel(m))}</td><td>${money(v.sold)}</td><td>${money(v.repaid)}</td><td>${money(v.refunded)}</td><td><strong>${money(v.net)}</strong></td></tr>`;
+      }).join('');
+      return `<div style="overflow-x:auto;"><table class="report"><thead><tr><th>${t.pay}</th><th>${t.colSales}</th><th>${t.colRepaid}</th><th>${t.colRefund}</th><th>${t.colNet}</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="shift-grid">
+          <div class="shift-box"><span class="hint">${t.drawer}</span><strong>${money(methods['Cash'].net)} ETB</strong></div>
+          <div class="shift-box"><span class="hint">${t.creditSales}</span><strong>${money(credit)} ETB</strong></div>
+        </div>`;
+    }
+
     function renderShiftSummary() {
       const t = tr();
-      const active = state.salesLog.filter(s => !s.voided);
-      const sumBy = m => round2(active.filter(s => (s.payMethod || 'Cash') === m).reduce((a, b) => a + b.total, 0));
-      const boxes = [
-        [t.payCash, money(sumBy('Cash'))],
-        [t.payTele, money(sumBy('TeleBirr'))],
-        [t.payCbe, money(sumBy('CBE Birr'))],
-        [t.payCredit, money(sumBy('Credit'))]
-      ];
-      $('shiftSummary').innerHTML = boxes.map(([k, v]) =>
-        `<div class="shift-box"><span class="hint">${esc(k)}</span><strong>${v} ETB</strong></div>`
-      ).join('');
+      const r = shiftReport();
+      $('shiftSummary').innerHTML = reportHtml(r.methods, r.credit);
+      const z = state.shiftCloses[0];
+      if (!z) { $('lastShift').innerHTML = ''; return; }
+      // Reports saved before this update only hold sales per method.
+      const old = v => ({ sold: v || 0, repaid: 0, refunded: 0, net: v || 0 });
+      const methods = z.methods || { 'Cash': old(z.cash), 'TeleBirr': old(z.telebirr), 'CBE Birr': old(z.cbe) };
+      $('lastShift').innerHTML = `<div class="hint">${t.lastClose} (${formatDate(z.at)})</div>` + reportHtml(methods, z.credit || 0);
     }
 
     function renderInventory() {
@@ -973,6 +1048,14 @@
       };
       for (const [id, text] of Object.entries(labels)) $(id).textContent = text;
       $('searchInput').placeholder = t.search;
+      $('lblRepayMethod').textContent = t.repayMethod;
+      $('lblRefundMethod').textContent = t.refundMethod;
+      [['repayMethod', t.choose], ['refundMethod', t.sameMethod]].forEach(([id, first]) => {
+        const prev = $(id).value;
+        $(id).innerHTML = `<option value="">${first}</option>` + METHODS.map(m => `<option value="${m}">${payLabel(m)}</option>`).join('');
+        $(id).value = prev;
+      });
+      $('refundRow').classList.toggle('hidden', state.role !== 'owner');
       $('saleCustomer').placeholder = t.customerPh;
 
       const prevPay = $('salePayMethod').value || 'Cash';

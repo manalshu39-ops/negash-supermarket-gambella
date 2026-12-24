@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#0b6664" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fef3c7' font-family='sans-serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E" />
   <title>Negash Supermarket — Gambella</title>
   <style>
     :root {
-      --bg: #f4f7f6;
-      --card: #ffffff;
+      --bg: #eef7f5;
+      --card: rgba(255, 255, 255, 0.96);
       --card-2: #ecfdf5;
       --text: #0f172a;
       --muted: #475569;
@@ -23,7 +23,16 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Ethiopic", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(180deg, rgba(240, 253, 250, 0.84) 0%, rgba(244, 247, 246, 0.92) 55%, rgba(255, 251, 235, 0.90) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none' stroke='%230f766e' stroke-opacity='0.14' stroke-width='2'%3E%3Crect x='12' y='14' width='216' height='10' rx='3'/%3E%3Crect x='12' y='62' width='216' height='10' rx='3'/%3E%3Crect x='12' y='110' width='216' height='10' rx='3'/%3E%3C/g%3E%3Cg opacity='0.22'%3E%3Crect x='24' y='28' width='26' height='30' rx='3' fill='%230f766e'/%3E%3Crect x='58' y='32' width='32' height='26' rx='3' fill='%23d97706'/%3E%3Crect x='98' y='26' width='22' height='32' rx='3' fill='%2314b8a6'/%3E%3Crect x='132' y='34' width='38' height='24' rx='3' fill='%2316a34a'/%3E%3Crect x='180' y='29' width='32' height='29' rx='3' fill='%23f59e0b'/%3E%3Crect x='30' y='76' width='34' height='30' rx='3' fill='%23115e59'/%3E%3Crect x='74' y='80' width='28' height='26' rx='3' fill='%230d9488'/%3E%3Crect x='114' y='75' width='40' height='31' rx='3' fill='%23d97706'/%3E%3Crect x='166' y='82' width='42' height='24' rx='3' fill='%230f766e'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 240px 140px;
+      background-attachment: fixed;
+    }
     header {
       position: sticky; top: 0; z-index: 10;
       background: linear-gradient(135deg, #0f766e 0%, #115e59 70%, #b45309 160%);
@@ -52,9 +61,32 @@
     button.primary { background: var(--primary); color: #ffffff; border: none; }
     button.primary:hover { background: var(--primary-dark); }
     button.amber { background: var(--accent); color: #ffffff; border: none; }
+    button.danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
     button.active { outline: 2px solid var(--accent); border-color: var(--accent); background: #fffbeb; color: #92400e; }
     button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); }
-    main { max-width: 1040px; margin: 18px auto; padding: 0 14px 56px; }
+    main { max-width: 1040px; margin: 16px auto; padding: 0 14px 56px; }
+    .hero {
+      position: relative; overflow: hidden;
+      border-radius: 18px; border: 1px solid #99f6e4;
+      background: linear-gradient(115deg, #f0fdfa 0%, #ffffff 55%, #fffbeb 100%);
+      padding: 18px 20px; margin-bottom: 14px;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 14px; align-items: center;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ccfbf1; color: #115e59; font-weight: 700; font-size: 0.78rem;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 1.28rem; color: #0f172a; }
+    .hero p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;
+      font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    }
+    .hero-art { width: 100%; height: 126px; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; background: #fff; }
+    @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .hero-art { height: 112px; } }
     .role-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .card {
@@ -68,6 +100,8 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     th { color: var(--muted); font-size: 0.82rem; background: #f8fafc; }
+    tr.voided td { opacity: 0.58; text-decoration: line-through; }
+    tr.voided td:last-child { text-decoration: none; opacity: 1; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
     .ok { background: #dcfce7; color: var(--ok); }
     .low { background: #fef3c7; color: #92400e; }
@@ -82,9 +116,12 @@
     .msg { min-height: 1.2em; margin-top: 8px; font-size: 0.88rem; color: var(--ok); font-weight: 600; }
     .msg.error { color: var(--danger); }
     .modal { position: fixed; inset: 0; z-index: 20; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; max-width: 390px; max-height: 90vh; overflow: auto; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; max-width: 410px; max-height: 90vh; overflow: auto; }
     #receiptText { background: #ffffff; color: #0f172a; border: 1px solid var(--border); padding: 14px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, "Noto Sans Ethiopic", monospace; font-size: 0.9rem; }
     .mini-btn { padding: 5px 9px; min-height: 34px; font-size: 0.82rem; }
+    .shift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .shift-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+    .shift-box strong { display: block; font-size: 1.05rem; margin-top: 3px; }
     @media print {
       body { background: #fff; color: #000; }
       header, main { display: none !important; }
@@ -93,9 +130,99 @@
       .modal-box { border: 0; box-shadow: none; max-width: 80mm; padding: 0; }
       .modal-box .row-form, .modal-box .msg { display: none; }
     }
+    /* ===== Gambella storefront theme (light only) ===== */
+    :root {
+      color-scheme: light;
+      --bg: #fbf6ea; --card: rgba(255, 253, 247, 0.86); --card-2: #f0f8f4;
+      --text: #10201f; --muted: #3f524f; --primary: #0b6664; --primary-dark: #084a4a;
+      --accent: #b45309; --gold: #f2b134; --border: #dccfb2;
+      --display: Georgia, "Iowan Old Style", "Noto Serif Ethiopic", "Abyssinica SIL", "Noto Sans Ethiopic", serif;
+    }
+    body { background: var(--bg); min-height: 100vh; }
+    #scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background: linear-gradient(180deg, #fff3cf 0%, #fbf6ea 38%, #f3ead6 100%); }
+    .layer { position: absolute; left: 0; width: 100%; will-change: transform; }
+    .rays { top: -10%; height: 90%;
+      background: repeating-linear-gradient(112deg, transparent 0 70px, rgba(255,205,90,0.16) 100px, transparent 140px 230px); }
+    .lamps { top: 0; height: 250px; }
+    .lamps svg, .shelves svg, .river svg { display: block; width: 100%; height: 100%; }
+    .shelves { top: 120px; height: calc(100% - 60px); min-height: 560px; opacity: 0.52; }
+    .river { bottom: -8px; height: 150px; }
+    .wave { animation: drift 16s linear infinite; }
+    .wave.w2 { animation-duration: 23s; animation-direction: reverse; }
+    .wave.w3 { animation-duration: 31s; }
+    @keyframes drift { to { transform: translateX(-400px); } }
+    header { background: linear-gradient(120deg, #084a4a 0%, #0b6664 68%, #92500f 135%); border-bottom: 4px solid var(--gold); }
+    header button[aria-pressed="true"] { background: #fff4d6; color: #5c3606; }
+    h1, .hero h2, .card h2, .stat-val { font-family: var(--display); }
+    .logo { font-family: var(--display); }
+    .card {
+      background: var(--card); border-color: rgba(176, 148, 90, 0.38); border-radius: 18px;
+      -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25);
+      box-shadow: 0 10px 28px rgba(86, 61, 20, 0.10), inset 0 1px 0 #fff;
+    }
+    @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .card { background: #fffdf7; } }
+    .card h2 { font-size: 1.14rem; }
+    .stat-val { font-size: 1.6rem; color: var(--primary-dark); }
+    .stats .card { border-top: 4px solid var(--gold); }
+    th { background: rgba(240, 232, 212, 0.65); }
+    th, td { border-bottom-color: #e6dcc3; }
+    .shift-box { background: rgba(255,255,255,0.78); border-color: #e6dcc3; }
+
+    .hero { display: block; padding: 0; border: 1px solid #c9b27c; border-radius: 24px; background: #fffdf7;
+      box-shadow: 0 18px 40px rgba(86, 61, 20, 0.20); }
+    .hero-art { height: auto; border: 0; border-radius: 0; background: #fdeeba; }
+    .hero-art svg { display: block; width: 100%; height: clamp(210px, 34vw, 340px); }
+    .hero-copy { padding: 16px 18px 18px; border-top: 4px solid var(--gold); }
+    .hero h2 { font-size: clamp(1.35rem, 3.4vw, 2rem); line-height: 1.3; color: var(--primary-dark); }
+    .hero-tag { background: #fdf0c8; color: #6b3f05; }
+    .hero p { font-size: 0.95rem; }
+    @media (max-width: 720px) { .hero-art { height: auto; } }
+    @media (min-width: 721px) {
+      .hero { display: grid; grid-template-columns: 1.3fr 1fr; align-items: stretch; }
+      .hero-art { height: 100%; position: relative; min-height: 340px; }
+      .hero-art svg { position: absolute; inset: 0; height: 100%; }
+      .hero-copy { border-top: 0; border-left: 4px solid var(--gold); align-self: center; }
+    }
+
+    button { transition: transform .1s, box-shadow .15s, filter .15s; box-shadow: 0 2px 0 rgba(60, 45, 15, 0.20); }
+    button:hover { filter: brightness(1.05); }
+    button:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.18); }
+    button.amber { background: #a84c08; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    .hero, .role-bar, .card { animation: rise .55s ease-out backwards; }
+    .role-bar { animation-delay: .08s; }
+    .stats .card:nth-child(1) { animation-delay: .12s; }
+    .stats .card:nth-child(2) { animation-delay: .18s; }
+    .stats .card:nth-child(3) { animation-delay: .24s; }
+    .stats .card:nth-child(4) { animation-delay: .30s; }
+    main > section.card { animation-delay: .36s; }
+
+    body.compact #scene, body.compact .hero { display: none; }
+    body.compact .card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; box-shadow: none; }
+    body.compact .role-bar { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .layer { transform: none !important; }
+    }
+
+    @media print {
+      @page { margin: 4mm; }
+      body { background: #fff !important; min-height: 0; }
+      #scene, .hero { display: none !important; }
+      .modal-box { background: #fff; max-height: none; overflow: visible; }
+      #receiptText { border: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
+  <div id="scene" aria-hidden="true">
+    <div class="layer rays" data-depth="0.04"></div>
+    <div class="layer shelves" data-depth="-0.08"><svg id="bgShelves" preserveAspectRatio="xMidYMin slice"></svg></div>
+    <div class="layer lamps" data-depth="-0.18"><svg id="bgLamps" viewBox="0 0 800 250" preserveAspectRatio="xMidYMin slice"></svg></div>
+    <div class="layer river" data-depth="0"><svg id="bgRiver" viewBox="0 0 800 150" preserveAspectRatio="none"></svg></div>
+  </div>
   <header>
     <div class="brand">
       <div class="logo">N</div>
@@ -105,11 +232,29 @@
       </div>
     </div>
     <div class="controls">
+      <button id="bgBtn" onclick="toggleBackground()" aria-pressed="false"></button>
       <button id="langBtn" onclick="toggleLang()">EN / አማ</button>
     </div>
   </header>
 
   <main>
+    <section class="hero" aria-label="Supermarket overview">
+      <div class="hero-art" aria-hidden="true">
+        <svg id="storefront" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"></svg>
+      </div>
+      <div class="hero-copy">
+        <div class="hero-tag" id="heroTag"></div>
+        <h2 id="heroTitle"></h2>
+        <p id="heroDesc"></p>
+        <div class="hero-chips">
+          <span class="chip" id="chip1"></span>
+          <span class="chip" id="chip2"></span>
+          <span class="chip" id="chip3"></span>
+          <span class="chip" id="chip4"></span>
+        </div>
+      </div>
+    </section>
+
     <div class="role-bar">
       <button id="role-owner" class="active" onclick="setRole('owner')">Owner</button>
       <button id="role-storekeeper" onclick="setRole('storekeeper')">Storekeeper</button>
@@ -141,13 +286,8 @@
       <div class="row-form">
         <select id="saleItem"></select>
         <input id="saleQty" type="number" inputmode="numeric" min="1" step="1" value="1" style="width:95px;" />
-        <select id="salePayMethod">
-          <option value="Cash">Cash / ጥሬ ገንዘብ</option>
-          <option value="TeleBirr">TeleBirr</option>
-          <option value="CBE Birr">CBE Birr</option>
-          <option value="Credit">Credit / ዕዳ</option>
-        </select>
-        <input id="saleCustomer" type="text" placeholder="የደንበኛ ስም (ለዕዳ)" style="min-width:165px;" />
+        <select id="salePayMethod"></select>
+        <input id="saleCustomer" type="text" style="min-width:165px;" />
         <button class="primary" onclick="recordSale()" id="btnSell">ሽያጭ መዝግብ</button>
       </div>
       <div class="receipt" id="lastReceipt"></div>
@@ -156,8 +296,17 @@
       </div>
     </section>
 
+    <section class="card" id="shiftPanel">
+      <h2 id="shiftTitle">የሺፍት ማጠቃለያ እና መዝጊያ</h2>
+      <div class="shift-grid" id="shiftSummary"></div>
+      <div class="row-form">
+        <button class="amber" onclick="closeShift()" id="btnCloseShift">ሺፍት ዝጋ (Z-Report)</button>
+        <div class="msg" id="shiftMsg" role="status"></div>
+      </div>
+    </section>
+
     <section class="card" id="creditPanel">
-      <h2 id="creditTitle">የደንበኛ ዕዳ መዝገብ (Credit Ledger)</h2>
+      <h2 id="creditTitle">የደንበኛ ዕዳ መዝገብ</h2>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -183,7 +332,7 @@
               <th id="thDate"></th>
               <th id="thLogItem"></th>
               <th id="thLogQty"></th>
-              <th id="thPay">ክፍያ</th>
+              <th id="thPay"></th>
               <th id="thTotal"></th>
               <th></th>
             </tr>
@@ -276,6 +425,7 @@
       salesTotal: 0,
       salesLog: [],
       credits: [],
+      shiftCloses: [],
       items: [
         { id: 1, am: 'ሩዝ (25kg)', en: 'Rice (25kg)', price: 2400, qty: 18 },
         { id: 2, am: 'ዘይት (5L)', en: 'Cooking Oil (5L)', price: 1150, qty: 24 },
@@ -289,8 +439,19 @@
       am: {
         title: 'ነጋሽ ሱፐርማርኬት — ጋምቤላ',
         sub: 'የዕለት ሽያጭ፣ ክምችት፣ ክፍያ እና የደንበኛ ዕዳ ዳሽቦርድ',
+        heroTag: 'ጋምቤላ • ዘመናዊ ሱፐርማርኬት',
+        heroTitle: 'የነጋሽ ሱፐርማርኬት የግብይትና የመጋዘን ማዕከል',
+        heroDesc: 'የመደርደሪያ እቃዎችን፣ የካሸር ሽያጭን፣ TeleBirr/CBE Birr ክፍያዎችን፣ የደንበኛ ዕዳን እና የሺፍት መዝጊያን በአንድ ቦታ ያስተዳድሩ።',
+        bgCompact: 'ቀለል ያለ ዳራ', bgStore: 'የሱቅ ዳራ',
+        chip1: 'POS & ደረሰኝ', chip2: 'TeleBirr / CBE Birr', chip3: 'የዕዳ መዝገብ', chip4: 'የሺፍት መዝጊያ',
         items: 'ጠቅላላ እቃዎች', stockVal: 'የክምችት ዋጋ (ETB)', sales: 'የዛሬ ሽያጭ (ETB)', creditLbl: 'ቀሪ የደንበኛ ዕዳ (ETB)',
         saleTitle: 'ፈጣን ሽያጭ (POS)', sell: 'ሽያጭ መዝግብ',
+        customerPh: 'የደንበኛ ስም (ለዕዳ)',
+        payCash: 'ጥሬ ገንዘብ (Cash)', payTele: 'TeleBirr', payCbe: 'CBE Birr', payCredit: 'ዕዳ (Credit)',
+        shiftTitle: 'የሺፍት ማጠቃለያ እና መዝጊያ', closeShift: 'ሺፍት ዝጋ (Z-Report)',
+        shiftClosed: 'ሺፍት ተዘግቷል ({count} ሪፖርት ተመዝግቧል)።',
+        voidBtn: 'ሰርዝ (Void)', voidedBadge: 'ተሰርዟል (Void)', voidPrompt: 'የVoid ምክንያት ያስገቡ (ለምሳሌ፡ የተሳሳተ እቃ/ብዛት)፡',
+        voidNeedReason: 'እባክዎ የVoid ምክንያት ያስገቡ።', voidDone: 'ሽያጩ በVoid ተመዝግቦ ክምችት ተመልሷል።',
         creditTitle: 'የደንበኛ ዕዳ መዝገብ', credName: 'ደንበኛ', credAmt: 'ቀሪ ዕዳ (ETB)', credStatus: 'ሁኔታ',
         paid: 'ተከፍሏል', unpaid: 'ቀሪ አለው', settle: 'ክፍያ መዝግብ', noCredit: 'የተመዘገበ ዕዳ የለም።',
         stockAddTitle: 'ክምችት ጨምር', restock: 'ክምችት ጨምር',
@@ -316,8 +477,19 @@
       en: {
         title: 'Negash Supermarket — Gambella',
         sub: 'Daily Sales, Inventory, Payment & Credit Dashboard',
+        heroTag: 'Gambella • Modern Supermarket',
+        heroTitle: 'Negash Supermarket Retail & Stock Hub',
+        heroDesc: 'Manage shelves, cashier POS, TeleBirr/CBE Birr payments, customer credit, and shift closing in one place.',
+        bgCompact: 'Compact BG', bgStore: 'Storefront BG',
+        chip1: 'POS & Receipts', chip2: 'TeleBirr / CBE Birr', chip3: 'Credit Ledger', chip4: 'Shift Close',
         items: 'Total Products', stockVal: 'Stock Value (ETB)', sales: "Today's Sales (ETB)", creditLbl: 'Open Credit (ETB)',
         saleTitle: 'Quick Sale (POS)', sell: 'Record Sale',
+        customerPh: 'Customer name (for credit)',
+        payCash: 'Cash', payTele: 'TeleBirr', payCbe: 'CBE Birr', payCredit: 'Credit',
+        shiftTitle: 'Shift Summary & Close', closeShift: 'Close Shift (Z-Report)',
+        shiftClosed: 'Shift closed ({count} report(s) saved).',
+        voidBtn: 'Void', voidedBadge: 'Voided', voidPrompt: 'Enter reason for void (e.g., wrong item/qty):',
+        voidNeedReason: 'Please enter a void reason.', voidDone: 'Sale voided and stock restored.',
         creditTitle: 'Customer Credit Ledger', credName: 'Customer', credAmt: 'Balance (ETB)', credStatus: 'Status',
         paid: 'Paid', unpaid: 'Due', settle: 'Mark Paid', noCredit: 'No credit records.',
         stockAddTitle: 'Restock Inventory', restock: 'Add Stock',
@@ -360,6 +532,7 @@
       if (!Array.isArray(s.items) || !s.items.length) s.items = clone(defaultData.items);
       s.salesLog = Array.isArray(s.salesLog) ? s.salesLog : [];
       s.credits = Array.isArray(s.credits) ? s.credits : [];
+      s.shiftCloses = Array.isArray(s.shiftCloses) ? s.shiftCloses : [];
       s.salesTotal = Number(s.salesTotal) || 0;
       return s;
     }
@@ -380,6 +553,11 @@
     function setRole(role) { state.role = role; saveState(); render(); }
     function showMsg(id, text, isError) { $(id).textContent = text; $(id).classList.toggle('error', !!isError); }
 
+    function payLabel(method) {
+      const t = tr();
+      return { 'Cash': t.payCash, 'TeleBirr': t.payTele, 'CBE Birr': t.payCbe, 'Credit': t.payCredit }[method || 'Cash'] || method;
+    }
+
     function recordSale() {
       const id = Number($('saleItem').value);
       const qty = Number($('saleQty').value);
@@ -395,7 +573,7 @@
       if (payMethod !== 'Credit') state.salesTotal = round2(state.salesTotal + total);
       state.salesLog.unshift({
         id: saleId, at: new Date().toISOString(),
-        itemId: item.id, am: item.am, en: item.en, price: item.price, qty, total, payMethod, customer
+        itemId: item.id, am: item.am, en: item.en, price: item.price, qty, total, payMethod, customer, voided: false
       });
       if (payMethod === 'Credit') {
         state.credits.unshift({
@@ -408,6 +586,46 @@
       $('saleQty').value = 1;
       $('saleCustomer').value = '';
       render();
+    }
+
+    function voidSale(saleId) {
+      if (state.role !== 'owner') return;
+      const sale = state.salesLog.find(s => s.id === saleId);
+      if (!sale || sale.voided) return;
+      const reason = prompt(tr().voidPrompt);
+      if (reason === null) return;
+      const cleanReason = reason.trim();
+      if (!cleanReason) { alert(tr().voidNeedReason); return; }
+      sale.voided = true;
+      sale.voidReason = cleanReason;
+      const item = state.items.find(x => x.id === sale.itemId);
+      if (item) item.qty = round2(item.qty + sale.qty);
+      if (sale.payMethod !== 'Credit') {
+        state.salesTotal = Math.max(0, round2(state.salesTotal - sale.total));
+      } else {
+        const cred = state.credits.find(c => c.saleId === sale.id && !c.paid);
+        if (cred) { cred.paid = true; cred.balance = 0; }
+      }
+      saveState();
+      render();
+      showMsg('shiftMsg', tr().voidDone);
+    }
+
+    function closeShift() {
+      const active = state.salesLog.filter(s => !s.voided);
+      const sumBy = m => round2(active.filter(s => (s.payMethod || 'Cash') === m).reduce((a, b) => a + b.total, 0));
+      const report = {
+        id: 'Z' + Date.now().toString(36).toUpperCase(),
+        at: new Date().toISOString(),
+        cash: sumBy('Cash'),
+        telebirr: sumBy('TeleBirr'),
+        cbe: sumBy('CBE Birr'),
+        credit: sumBy('Credit'),
+        openCredit: openCreditTotal()
+      };
+      state.shiftCloses.unshift(report);
+      saveState();
+      showMsg('shiftMsg', tr().shiftClosed.replace('{count}', state.shiftCloses.length));
     }
 
     function settleCredit(id) {
@@ -470,7 +688,7 @@
     }
     function todayTotal() {
       const today = new Date().toDateString();
-      return round2(state.salesLog.filter(s => s.payMethod !== 'Credit' && new Date(s.at).toDateString() === today).reduce((sum, s) => sum + s.total, 0));
+      return round2(state.salesLog.filter(s => !s.voided && s.payMethod !== 'Credit' && new Date(s.at).toDateString() === today).reduce((sum, s) => sum + s.total, 0));
     }
     function openCreditTotal() {
       return round2(state.credits.filter(c => !c.paid).reduce((sum, c) => sum + c.balance, 0));
@@ -478,18 +696,20 @@
 
     function receiptString(s) {
       const t = tr();
-      return [
+      const lines = [
         t.title, t.receipt, '------------------------------',
         `${t.receiptNo}: ${s.id}`,
         `${t.date}: ${formatDate(s.at)}`,
-        `${t.pay}: ${s.payMethod || 'Cash'}${s.customer ? ' (' + s.customer + ')' : ''}`,
+        `${t.pay}: ${payLabel(s.payMethod)}${s.customer ? ' (' + s.customer + ')' : ''}`,
         `${t.name}: ${s[state.lang]}`,
         `${t.qty}: ${s.qty}`,
         `${t.unit}: ${money(s.price)} ETB`,
         '------------------------------',
-        `${t.sum}: ${money(s.total)} ETB`,
-        '', t.thanks, t.notFiscal
-      ].join('\n');
+        `${t.sum}: ${money(s.total)} ETB`
+      ];
+      if (s.voided) lines.push(`${t.voidedBadge}: ${s.voidReason || ''}`);
+      lines.push('', t.thanks, t.notFiscal);
+      return lines.join('\n');
     }
     function openReceipt(saleId) {
       openSale = state.salesLog.find(s => s.id === saleId) || null;
@@ -546,6 +766,21 @@
     function toggleLowOnly() { lowOnly = !lowOnly; renderInventory(); }
     function showMore() { logLimit += PAGE_SIZE; render(); }
 
+    function renderShiftSummary() {
+      const t = tr();
+      const active = state.salesLog.filter(s => !s.voided);
+      const sumBy = m => round2(active.filter(s => (s.payMethod || 'Cash') === m).reduce((a, b) => a + b.total, 0));
+      const boxes = [
+        [t.payCash, money(sumBy('Cash'))],
+        [t.payTele, money(sumBy('TeleBirr'))],
+        [t.payCbe, money(sumBy('CBE Birr'))],
+        [t.payCredit, money(sumBy('Credit'))]
+      ];
+      $('shiftSummary').innerHTML = boxes.map(([k, v]) =>
+        `<div class="shift-box"><span class="hint">${esc(k)}</span><strong>${v} ETB</strong></div>`
+      ).join('');
+    }
+
     function renderInventory() {
       const t = tr();
       const query = $('searchInput').value.trim().toLowerCase();
@@ -583,27 +818,149 @@
       const t = tr();
       const last = state.salesLog[0];
       $('lastReceipt').textContent = last
-        ? `${t.receiptPrefix}${last[state.lang]} × ${last.qty} = ${money(last.total)} ETB (${last.payMethod || 'Cash'})`
+        ? `${t.receiptPrefix}${last[state.lang]} × ${last.qty} = ${money(last.total)} ETB (${payLabel(last.payMethod)}${last.voided ? ' - ' + t.voidedBadge : ''})`
         : t.noSale;
       $('btnLastReceipt').classList.toggle('hidden', !last);
-      $('logBody').innerHTML = state.salesLog.slice(0, logLimit).map(s => `<tr>
+      $('logBody').innerHTML = state.salesLog.slice(0, logLimit).map(s => {
+        const voidBtn = (!s.voided && state.role === 'owner')
+          ? `<button class="mini-btn danger" onclick="voidSale('${esc(s.id)}')">${t.voidBtn}</button>`
+          : (s.voided ? `<span class="badge low">${t.voidedBadge}</span>` : '');
+        return `<tr class="${s.voided ? 'voided' : ''}">
           <td>${formatDate(s.at)}</td>
           <td>${esc(s[state.lang])}</td>
           <td>${esc(s.qty)}</td>
-          <td>${esc(s.payMethod || 'Cash')}</td>
+          <td>${esc(payLabel(s.payMethod))}</td>
           <td>${money(s.total)}</td>
-          <td><button class="mini-btn" data-sale="${esc(s.id)}">${t.view}</button></td>
-        </tr>`).join('') || `<tr><td colspan="6">${t.noSale}</td></tr>`;
+          <td><button class="mini-btn" data-sale="${esc(s.id)}">${t.view}</button> ${voidBtn}</td>
+        </tr>`;
+      }).join('') || `<tr><td colspan="6">${t.noSale}</td></tr>`;
       $('btnMore').classList.toggle('hidden', state.salesLog.length <= logLimit);
     }
+
+    // ---- Storefront artwork (inline SVG, works offline) ----
+    const COLORS = ['#0b6664', '#d97706', '#f2b134', '#2f8f5b', '#c2483a', '#1d7f9e', '#8a5a2b', '#e8743b'];
+    const rect = (x, y, w, h, f, r = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const dot = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+
+    // One shelf of groceries: boxes, bottles, cans, sacks and produce crates.
+    function shelf(x0, y, width, seed) {
+      let out = '', x = x0 + 6, n = seed;
+      while (x < x0 + width - 34) {
+        const c = COLORS[n % COLORS.length], kind = (n * 7 + seed) % 5;
+        if (kind === 0) out += rect(x, y - 38, 22, 38, c, 3) + rect(x + 4, y - 28, 14, 12, '#fff8e6');
+        else if (kind === 1) out += rect(x + 6, y - 44, 8, 8, '#084a4a') + rect(x + 2, y - 36, 16, 36, c, 6) + rect(x + 2, y - 24, 16, 10, '#fff8e6', 0);
+        else if (kind === 2) out += [0, 15].map(d => rect(x, y - 14 - d, 24, 14, c, 4) + rect(x, y - 10 - d, 24, 5, '#fff8e6', 0)).join('');
+        else if (kind === 3) out += `<path d="M${x + 4} ${y - 32}h22l4 32h-30z" fill="#e7d3a4"/>` + rect(x + 7, y - 22, 16, 9, c);
+        else out += [0, 1, 2].map(k => dot(x + 6 + k * 9, y - 17, 6, ['#e8743b', '#c2483a', '#f2b134'][(n + k) % 3])).join('') + rect(x - 1, y - 14, 32, 14, '#a9743b');
+        x += kind === 4 ? 36 : 30;
+        n++;
+      }
+      return out + rect(x0, y, width, 7, '#a9743b') + rect(x0, y + 7, width, 3, '#7a5128', 0);
+    }
+
+    function lamp(x, drop, r = 1) {
+      return `<g transform="translate(${x} ${drop}) scale(${r})"><ellipse cx="0" cy="34" rx="62" ry="52" fill="url(#glow)"/>` +
+        `<path d="M0 ${-drop / r}V0" stroke="#5b4a2e" stroke-width="2"/><path d="M-22 20Q-20 0 0 0T22 20z" fill="#0b6664"/>` +
+        `<ellipse cx="0" cy="21" rx="14" ry="5" fill="#ffe08a"/></g>`;
+    }
+    const glow = '<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd35c" stop-opacity=".75"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient></defs>';
+
+    function cart(x, y, s = 1) {
+      return `<g transform="translate(${x} ${y}) scale(${s})">` +
+        dot(24, 2, 9, '#c2483a') + dot(40, -2, 10, '#f2b134') + rect(48, -14, 13, 24, '#2f8f5b') + rect(62, -6, 16, 16, '#e8743b') +
+        '<path d="M-10 -8H6L20 42H76L88 6H10" fill="none" stroke="#084a4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M18 18H82M22 30H78M34 8L38 40M56 8V40" stroke="#084a4a" stroke-width="2" fill="none"/>' +
+        dot(28, 55, 7, '#b45309') + dot(68, 55, 7, '#b45309') + '</g>';
+    }
+
+    // River ripples repeat every 400px so the drift loops without a seam.
+    function wave(y, amp, fill, cls) {
+      let d = `M0 ${y}`;
+      for (let x = 0; x < 1600; x += 400) d += `q100 ${-amp} 200 0t200 0`;
+      return `<path class="wave ${cls}" d="${d}V160H0Z" fill="${fill}"/>`;
+    }
+
+    function drawScene() {
+      // Wide screens show two shelving bays beside an aisle; phones crop to the middle.
+      let shelves = '';
+      [0, 1, 2, 3, 4, 5].forEach(row => {
+        const y = 70 + row * 105;
+        shelves += shelf(0, y, 390, row * 3 + 1) + shelf(410, y, 390, row * 5 + 2);
+      });
+      $('bgShelves').setAttribute('viewBox', '0 0 800 640');
+      $('bgShelves').innerHTML = shelves;
+      $('bgLamps').innerHTML = glow + lamp(120, 90) + lamp(400, 130, 1.2) + lamp(680, 75);
+      $('bgRiver').innerHTML = wave(62, 34, 'rgba(29,127,158,.20)', '') + wave(88, 28, 'rgba(11,102,100,.24)', 'w2') + wave(112, 22, 'rgba(8,74,74,.28)', 'w3');
+
+      let front = glow + rect(0, 0, 400, 240, '#fdeeba', 0);
+      // Back wall, side aisles and floor in one-point perspective.
+      front += rect(120, 50, 160, 118, '#fff7d8', 0);
+      [88, 122, 156].forEach((y, k) => { front += shelf(124, y, 152, k * 4 + 3); });
+      front += '<path d="M0 240L120 168H280L400 240Z" fill="#ead9b0"/>';
+      front += '<path d="M40 240L152 168M120 240L184 168M200 240V168M280 240L216 168M360 240L248 168M84 190H316M46 213H354" stroke="#fff8e6" stroke-width="2" fill="none"/>';
+      [[0, 120, 1], [400, 280, -1]].forEach(([outer, inner, dir]) => {
+        front += `<path d="M${outer} 0L${inner} 50V168L${outer} 240Z" fill="#e9c98c"/>`;
+        [0, 1, 2, 3].forEach(k => {
+          const y1 = 62 + k * 52, y2 = 80 + k * 28;
+          for (let p = 0; p < 6; p++) {
+            const a = p / 6, b = a + 0.12;
+            const xa = outer + (inner - outer) * a, xb = outer + (inner - outer) * b;
+            const ya = y1 + (y2 - y1) * a, yb = y1 + (y2 - y1) * b, h = 34 - 22 * a;
+            front += `<path d="M${xa} ${ya}L${xb} ${yb}v${-h * 0.9}L${xa} ${ya - h}Z" fill="${COLORS[(k * 3 + p + (dir > 0 ? 0 : 4)) % COLORS.length]}"/>`;
+          }
+          front += `<path d="M${outer} ${y1}L${inner} ${y2}" stroke="#7a5128" stroke-width="4"/>`;
+        });
+      });
+      front += lamp(130, 62, 0.8) + lamp(270, 62, 0.8) + lamp(200, 84, 0.65) + cart(166, 176, 0.85);
+      // Striped shop awning.
+      for (let k = 0; k < 10; k++) {
+        const f = k % 2 ? '#f2b134' : '#0b6664';
+        front += rect(k * 40, 0, 40, 25, f, 0) + `<path d="M${k * 40} 24a20 16 0 0 0 40 0z" fill="${f}"/>`;
+      }
+      front += `<path class="wave" d="M0 232q100 -12 200 0t200 0t200 0t200 0t200 0V240H0Z" fill="rgba(29,127,158,.55)"/>`;
+      $('storefront').innerHTML = front;
+    }
+
+    // ---- Compact mode and parallax (UI preference only, kept outside the shop data) ----
+    const UI_KEY = 'negash_supermarket_ui';
+    let compact = false;
+    try { compact = localStorage.getItem(UI_KEY) === 'compact'; } catch {}
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function applyBackground() {
+      document.body.classList.toggle('compact', compact);
+      $('bgBtn').textContent = compact ? tr().bgStore : tr().bgCompact;
+      $('bgBtn').setAttribute('aria-pressed', String(compact));
+    }
+    function toggleBackground() {
+      compact = !compact;
+      try { localStorage.setItem(UI_KEY, compact ? 'compact' : 'storefront'); } catch {}
+      applyBackground();
+    }
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking || compact || reduceMotion.matches) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        // Capped so long pages never push a layer off screen.
+        const y = Math.min(window.scrollY, 600);
+        document.querySelectorAll('.layer').forEach(el => { el.style.transform = `translate3d(0, ${y * Number(el.dataset.depth)}px, 0)`; });
+        ticking = false;
+      });
+    }, { passive: true });
 
     function render() {
       const t = tr();
       document.documentElement.lang = state.lang;
       document.title = t.title;
       const labels = {
-        shopTitle: t.title, shopSub: t.sub, lblItems: t.items, lblStockVal: t.stockVal, lblSales: t.sales, lblCredit: t.creditLbl,
-        saleTitle: t.saleTitle, btnSell: t.sell, creditTitle: t.creditTitle,
+        shopTitle: t.title, shopSub: t.sub,
+        heroTag: t.heroTag, heroTitle: t.heroTitle, heroDesc: t.heroDesc,
+        chip1: t.chip1, chip2: t.chip2, chip3: t.chip3, chip4: t.chip4,
+        lblItems: t.items, lblStockVal: t.stockVal, lblSales: t.sales, lblCredit: t.creditLbl,
+        saleTitle: t.saleTitle, btnSell: t.sell,
+        shiftTitle: t.shiftTitle, btnCloseShift: t.closeShift,
+        creditTitle: t.creditTitle,
         thCredName: t.credName, thCredItem: t.name, thCredAmt: t.credAmt, thCredStatus: t.credStatus,
         stockAddTitle: t.stockAddTitle, btnRestock: t.restock,
         invTitle: t.invTitle, thName: t.name, thPrice: t.price, thQty: t.qty, thStatus: t.status, thAction: t.action,
@@ -616,6 +973,16 @@
       };
       for (const [id, text] of Object.entries(labels)) $(id).textContent = text;
       $('searchInput').placeholder = t.search;
+      $('saleCustomer').placeholder = t.customerPh;
+
+      const prevPay = $('salePayMethod').value || 'Cash';
+      $('salePayMethod').innerHTML = [
+        ['Cash', t.payCash],
+        ['TeleBirr', t.payTele],
+        ['CBE Birr', t.payCbe],
+        ['Credit', t.payCredit]
+      ].map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join('');
+      $('salePayMethod').value = prevPay;
 
       ['owner', 'storekeeper', 'cashier'].forEach(r => {
         $('role-' + r).classList.toggle('active', state.role === r);
@@ -623,6 +990,7 @@
 
       const hide = (id, hidden) => $(id).classList.toggle('hidden', hidden);
       hide('cashierPanel', state.role === 'storekeeper');
+      hide('shiftPanel', state.role === 'storekeeper');
       hide('salesLogPanel', state.role === 'storekeeper');
       hide('creditPanel', state.role === 'storekeeper');
       hide('storePanel', state.role === 'cashier');
@@ -643,6 +1011,8 @@
         if (prev && state.items.some(i => String(i.id) === prev)) sel.value = prev;
       });
 
+      applyBackground();
+      renderShiftSummary();
       renderInventory();
       renderCredits();
       renderSales();
@@ -653,6 +1023,7 @@
       if (btn) openReceipt(btn.dataset.sale);
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReceipt(); });
+    drawScene();
     render();
   </script>
 </body>

@@ -3,96 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322c55e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23052e16' font-family='sans-serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fef3c7' font-family='sans-serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E" />
   <title>Negash Supermarket — Gambella</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #38bdf8;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --card-2: #ecfdf5;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --ok: #15803d;
+      --danger: #b91c1c;
+      --border: #cbd5e1;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Ethiopic", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 70%, #b45309 160%);
+      color: #ffffff;
+      padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px;
       align-items: center; justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.18);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 1.05rem; }
-    .brand small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #fef3c7; color: #0f766e;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.2rem;
+      border: 2px solid rgba(255,255,255,0.45);
+    }
+    .brand h1 { margin: 0; font-size: 1.1rem; }
+    .brand small { color: #e2e8f0; display: block; font-size: 0.78rem; }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     button, select, input {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; font-size: 1rem;
+      background: #ffffff; color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; font-size: 0.98rem;
       min-height: 44px; max-width: 100%; touch-action: manipulation;
     }
+    header button { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.35); }
     button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); color: #052e16; border: none; }
-    button.secondary { background: var(--accent-2); color: #082f49; border: none; }
-    button.active { outline: 2px solid var(--accent-2); }
-    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--warn); }
-    main { max-width: 1020px; margin: 18px auto; padding: 0 14px 48px; }
+    button.primary { background: var(--primary); color: #ffffff; border: none; }
+    button.primary:hover { background: var(--primary-dark); }
+    button.amber { background: var(--accent); color: #ffffff; border: none; }
+    button.active { outline: 2px solid var(--accent); border-color: var(--accent); background: #fffbeb; color: #92400e; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); }
+    main { max-width: 1040px; margin: 18px auto; padding: 0 14px 56px; }
     .role-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; margin-bottom: 14px;
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .card h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card h2 { margin: 0 0 10px; font-size: 1.06rem; color: var(--primary-dark); }
     .stat-label, .hint { color: var(--muted); font-size: 0.82rem; }
-    .stat-val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    .stat-val { font-size: 1.38rem; font-weight: 800; margin-top: 4px; color: var(--text); }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 0.82rem; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
-    .ok { background: rgba(34,197,94,0.18); color: #86efac; }
-    .low { background: rgba(245,158,11,0.2); color: #fcd34d; }
-    .row-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; font-size: 0.82rem; color: var(--muted); }
-    .field input { width: 100%; }
-    .row-form > button[type="submit"] { align-self: flex-end; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { color: var(--muted); font-size: 0.82rem; background: #f8fafc; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .ok { background: #dcfce7; color: var(--ok); }
+    .low { background: #fef3c7; color: #92400e; }
+    .paid { background: #dcfce7; color: var(--ok); }
+    .unpaid { background: #fee2e2; color: var(--danger); }
+    .row-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 150px; font-size: 0.82rem; color: var(--muted); }
+    .field input, .field select { width: 100%; }
     #searchInput { flex: 1 1 180px; }
     .hidden { display: none !important; }
-    .receipt { background: var(--card-2); border: 1px dashed var(--border); padding: 12px; border-radius: 10px; margin-top: 10px; overflow-wrap: anywhere; }
-    .msg { min-height: 1.2em; margin-top: 8px; font-size: 0.88rem; color: #86efac; }
-    .msg.error { color: #fca5a5; }
-    .modal { position: fixed; inset: 0; z-index: 20; background: rgba(2,6,23,0.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; width: 100%; max-width: 380px; max-height: 90vh; overflow: auto; }
-    #receiptText { background: #fff; color: #000; padding: 14px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, "Noto Sans Ethiopic", monospace; font-size: 0.9rem; user-select: text; }
-    @media (max-width: 480px) {
-      th, td { padding: 9px 4px; }
-      .row-form select { width: 100%; }
-    }
+    .receipt { background: var(--card-2); border: 1px dashed var(--primary); padding: 12px; border-radius: 10px; margin-top: 10px; overflow-wrap: anywhere; }
+    .msg { min-height: 1.2em; margin-top: 8px; font-size: 0.88rem; color: var(--ok); font-weight: 600; }
+    .msg.error { color: var(--danger); }
+    .modal { position: fixed; inset: 0; z-index: 20; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; max-width: 390px; max-height: 90vh; overflow: auto; }
+    #receiptText { background: #ffffff; color: #0f172a; border: 1px solid var(--border); padding: 14px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, "Noto Sans Ethiopic", monospace; font-size: 0.9rem; }
+    .mini-btn { padding: 5px 9px; min-height: 34px; font-size: 0.82rem; }
     @media print {
       body { background: #fff; color: #000; }
       header, main { display: none !important; }
       .modal { position: static; background: none; padding: 0; display: block; }
       .modal.hidden { display: none !important; }
-      .modal-box { border: 0; background: none; max-height: none; overflow: visible; padding: 0; max-width: 80mm; }
+      .modal-box { border: 0; box-shadow: none; max-width: 80mm; padding: 0; }
       .modal-box .row-form, .modal-box .msg { display: none; }
-      #receiptText { padding: 0; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
+      <div class="logo">N</div>
       <div>
         <h1 id="shopTitle">ነጋሽ ሱፐርማርኬት — ጋምቤላ</h1>
-        <small id="shopSub">የዕለት ሽያጭ፣ ክምችት እና ሚና ዳሽቦርድ</small>
+        <small id="shopSub">የዕለት ሽያጭ፣ ክምችት፣ ክፍያ እና የደንበኛ ዕዳ ዳሽቦርድ</small>
       </div>
     </div>
     <div class="controls">
@@ -121,6 +130,10 @@
         <div class="stat-val" id="statSales">0</div>
         <div class="hint" id="statAllTime"></div>
       </div>
+      <div class="card">
+        <div class="stat-label" id="lblCredit">ቀሪ የደንበኛ ዕዳ (ETB)</div>
+        <div class="stat-val" id="statCredit">0</div>
+      </div>
     </section>
 
     <section class="card" id="cashierPanel">
@@ -128,11 +141,36 @@
       <div class="row-form">
         <select id="saleItem"></select>
         <input id="saleQty" type="number" inputmode="numeric" min="1" step="1" value="1" style="width:95px;" />
+        <select id="salePayMethod">
+          <option value="Cash">Cash / ጥሬ ገንዘብ</option>
+          <option value="TeleBirr">TeleBirr</option>
+          <option value="CBE Birr">CBE Birr</option>
+          <option value="Credit">Credit / ዕዳ</option>
+        </select>
+        <input id="saleCustomer" type="text" placeholder="የደንበኛ ስም (ለዕዳ)" style="min-width:165px;" />
         <button class="primary" onclick="recordSale()" id="btnSell">ሽያጭ መዝግብ</button>
       </div>
       <div class="receipt" id="lastReceipt"></div>
       <div class="row-form">
         <button id="btnLastReceipt" class="hidden" onclick="openLastReceipt()"></button>
+      </div>
+    </section>
+
+    <section class="card" id="creditPanel">
+      <h2 id="creditTitle">የደንበኛ ዕዳ መዝገብ (Credit Ledger)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th id="thCredName">ደንበኛ</th>
+              <th id="thCredItem">እቃ</th>
+              <th id="thCredAmt">ቀሪ ዕዳ (ETB)</th>
+              <th id="thCredStatus">ሁኔታ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="creditBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -145,6 +183,7 @@
               <th id="thDate"></th>
               <th id="thLogItem"></th>
               <th id="thLogQty"></th>
+              <th id="thPay">ክፍያ</th>
               <th id="thTotal"></th>
               <th></th>
             </tr>
@@ -158,11 +197,11 @@
     </section>
 
     <section class="card" id="storePanel">
-      <h2 id="stockAddTitle">ክምችት ጨምር / አዲስ እቃ</h2>
+      <h2 id="stockAddTitle">ክምችት ጨምር</h2>
       <div class="row-form">
         <select id="restockItem"></select>
         <input id="restockQty" type="number" inputmode="numeric" min="1" step="1" value="10" style="width:105px;" />
-        <button class="secondary" onclick="restock()" id="btnRestock">ክምችት ጨምር</button>
+        <button class="amber" onclick="restock()" id="btnRestock">ክምችት ጨምር</button>
       </div>
     </section>
 
@@ -192,6 +231,7 @@
               <th id="thPrice">ዋጋ (ETB)</th>
               <th id="thQty">ብዛት</th>
               <th id="thStatus">ሁኔታ</th>
+              <th id="thAction">ማስተካከያ</th>
             </tr>
           </thead>
           <tbody id="invBody"></tbody>
@@ -203,7 +243,7 @@
       <h2 id="backupTitle"></h2>
       <div class="hint" id="backupHint"></div>
       <div class="row-form">
-        <button class="secondary" onclick="exportData()" id="btnExport"></button>
+        <button class="primary" onclick="exportData()" id="btnExport"></button>
         <button onclick="document.getElementById('importFile').click()" id="btnImport"></button>
         <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)" />
       </div>
@@ -216,7 +256,7 @@
       <div id="receiptText"></div>
       <div class="row-form">
         <button class="primary" id="btnPrint" onclick="window.print()"></button>
-        <button class="secondary" id="btnShare" onclick="shareReceipt()"></button>
+        <button class="amber" id="btnShare" onclick="shareReceipt()"></button>
         <button id="btnClose" onclick="closeReceipt()"></button>
       </div>
       <div class="msg" id="shareMsg" role="status"></div>
@@ -226,7 +266,6 @@
   <script>
     const STORAGE_KEY = 'negash_supermarket_v1';
     const SAFETY_KEY = STORAGE_KEY + '_before_import';
-    const CORRUPT_KEY = STORAGE_KEY + '_unreadable';
     const LOW_LIMIT = 10;
     const MAX_LOG = 5000;
     const PAGE_SIZE = 20;
@@ -236,6 +275,7 @@
       role: 'owner',
       salesTotal: 0,
       salesLog: [],
+      credits: [],
       items: [
         { id: 1, am: 'ሩዝ (25kg)', en: 'Rice (25kg)', price: 2400, qty: 18 },
         { id: 2, am: 'ዘይት (5L)', en: 'Cooking Oil (5L)', price: 1150, qty: 24 },
@@ -248,17 +288,19 @@
     const i18n = {
       am: {
         title: 'ነጋሽ ሱፐርማርኬት — ጋምቤላ',
-        sub: 'የዕለት ሽያጭ፣ ክምችት እና ሚና ዳሽቦርድ',
-        items: 'ጠቅላላ እቃዎች', stockVal: 'የክምችት ዋጋ (ETB)', sales: 'የዛሬ ሽያጭ (ETB)',
+        sub: 'የዕለት ሽያጭ፣ ክምችት፣ ክፍያ እና የደንበኛ ዕዳ ዳሽቦርድ',
+        items: 'ጠቅላላ እቃዎች', stockVal: 'የክምችት ዋጋ (ETB)', sales: 'የዛሬ ሽያጭ (ETB)', creditLbl: 'ቀሪ የደንበኛ ዕዳ (ETB)',
         saleTitle: 'ፈጣን ሽያጭ (POS)', sell: 'ሽያጭ መዝግብ',
+        creditTitle: 'የደንበኛ ዕዳ መዝገብ', credName: 'ደንበኛ', credAmt: 'ቀሪ ዕዳ (ETB)', credStatus: 'ሁኔታ',
+        paid: 'ተከፍሏል', unpaid: 'ቀሪ አለው', settle: 'ክፍያ መዝግብ', noCredit: 'የተመዘገበ ዕዳ የለም።',
         stockAddTitle: 'ክምችት ጨምር', restock: 'ክምችት ጨምር',
-        invTitle: 'የእቃዎች ዝርዝር', name: 'እቃ', price: 'ዋጋ (ETB)', qty: 'ብዛት', status: 'ሁኔታ',
+        invTitle: 'የእቃዎች ዝርዝር', name: 'እቃ', price: 'ዋጋ (ETB)', qty: 'ብዛት', status: 'ሁኔታ', action: 'ማስተካከያ', editPrice: 'ዋጋ ቀይር',
         ok: 'በቂ', low: 'ዝቅተኛ', owner: 'ባለቤት (Owner)', storekeeper: 'መጋዘን (Storekeeper)', cashier: 'ገንዘብ ያዥ (Cashier)',
         allTime: 'ጠቅላላ ሽያጭ', noSale: 'እስካሁን ሽያጭ የለም።', receiptPrefix: 'ደረሰኝ፡ ',
-        noStock: 'በቂ ክምችት የለም!', badQty: 'ትክክለኛ ሙሉ ቁጥር ያስገቡ።',
-        logTitle: 'የቅርብ ጊዜ ሽያጮች', date: 'ቀንና ሰዓት', total: 'ድምር (ETB)', view: 'ደረሰኝ', more: 'ተጨማሪ አሳይ',
+        noStock: 'በቂ ክምችት የለም!', badQty: 'ትክክለኛ ሙሉ ቁጥር ያስገቡ።', needCustomer: 'ለዕዳ ሽያጭ የደንበኛ ስም ያስገቡ።',
+        logTitle: 'የቅርብ ጊዜ ሽያጮች', date: 'ቀንና ሰዓት', pay: 'ክፍያ', total: 'ድምር (ETB)', view: 'ደረሰኝ', more: 'ተጨማሪ አሳይ',
         viewLast: 'ደረሰኝ አትም / አጋራ', print: 'አትም', share: 'አጋራ', close: 'ዝጋ',
-        copied: 'ደረሰኙ ተቀድቷል።', shareFail: 'ማጋራት አልተቻለም። ጽሑፉን መርጠው ይቅዱ።',
+        copied: 'ደረሰኙ ተቀድቷል።', shareFail: 'ማጋራት አልተቻለም።',
         receipt: 'የሽያጭ ደረሰኝ', receiptNo: 'ቁጥር', unit: 'የአንዱ ዋጋ', sum: 'ድምር', thanks: 'እናመሰግናለን!',
         notFiscal: 'ይህ የታክስ (ፊስካል) ደረሰኝ አይደለም።',
         addTitle: 'አዲስ እቃ ጨምር', nameAm: 'የአማርኛ ስም', nameEn: 'የእንግሊዝኛ ስም', initQty: 'መነሻ ብዛት', add: 'እቃ ጨምር',
@@ -267,23 +309,25 @@
         backupTitle: 'መጠባበቂያ (Backup)', backupHint: 'መረጃው የሚቀመጠው በዚህ መሣሪያ ብቻ ነው። በየቀኑ መጠባበቂያ ያውርዱ።',
         export: 'መጠባበቂያ አውርድ (JSON)', import: 'መጠባበቂያ መልስ',
         exported: 'የመጠባበቂያ ፋይሉ ተዘጋጅቷል።', imported: 'መረጃው ተመልሷል።',
-        importBad: 'ይህ ፋይል ትክክለኛ መጠባበቂያ አይደለም። ምንም አልተቀየረም።',
+        importBad: 'ይህ ፋይል ትክክለኛ መጠባበቂያ አይደለም።',
         importConfirm: 'አሁን ያለው መረጃ በሙሉ ይተካል። እቃዎች፡ {items}፣ ሽያጮች፡ {sales}። ይቀጥሉ?',
-        saveFail: 'መረጃውን ማስቀመጥ አልተቻለም። ማከማቻው ሞልቶ ወይም ተዘግቶ ሊሆን ይችላል።'
+        saveFail: 'መረጃውን ማስቀመጥ አልተቻለም።'
       },
       en: {
         title: 'Negash Supermarket — Gambella',
-        sub: 'Daily Sales, Inventory & Role Dashboard',
-        items: 'Total Products', stockVal: 'Stock Value (ETB)', sales: "Today's Sales (ETB)",
+        sub: 'Daily Sales, Inventory, Payment & Credit Dashboard',
+        items: 'Total Products', stockVal: 'Stock Value (ETB)', sales: "Today's Sales (ETB)", creditLbl: 'Open Credit (ETB)',
         saleTitle: 'Quick Sale (POS)', sell: 'Record Sale',
+        creditTitle: 'Customer Credit Ledger', credName: 'Customer', credAmt: 'Balance (ETB)', credStatus: 'Status',
+        paid: 'Paid', unpaid: 'Due', settle: 'Mark Paid', noCredit: 'No credit records.',
         stockAddTitle: 'Restock Inventory', restock: 'Add Stock',
-        invTitle: 'Inventory List', name: 'Item', price: 'Price (ETB)', qty: 'Qty', status: 'Status',
+        invTitle: 'Inventory List', name: 'Item', price: 'Price (ETB)', qty: 'Qty', status: 'Status', action: 'Action', editPrice: 'Edit Price',
         ok: 'In Stock', low: 'Low', owner: 'Owner', storekeeper: 'Storekeeper', cashier: 'Cashier',
         allTime: 'All-time sales', noSale: 'No sale yet.', receiptPrefix: 'Receipt: ',
-        noStock: 'Insufficient stock!', badQty: 'Enter a valid whole number.',
-        logTitle: 'Recent Sales', date: 'Date / Time', total: 'Total (ETB)', view: 'Receipt', more: 'Show more',
+        noStock: 'Insufficient stock!', badQty: 'Enter a valid whole number.', needCustomer: 'Enter customer name for credit sale.',
+        logTitle: 'Recent Sales', date: 'Date / Time', pay: 'Payment', total: 'Total (ETB)', view: 'Receipt', more: 'Show more',
         viewLast: 'Print / Share Receipt', print: 'Print', share: 'Share', close: 'Close',
-        copied: 'Receipt copied.', shareFail: 'Could not share. Select the text and copy it.',
+        copied: 'Receipt copied.', shareFail: 'Could not share.',
         receipt: 'Sales Receipt', receiptNo: 'No.', unit: 'Unit price', sum: 'Total', thanks: 'Thank you!',
         notFiscal: 'This is not a tax (fiscal) receipt.',
         addTitle: 'Add New Product', nameAm: 'Amharic name', nameEn: 'English name', initQty: 'Initial qty', add: 'Add Product',
@@ -292,9 +336,9 @@
         backupTitle: 'Backup', backupHint: 'Data is stored on this device only. Download a backup every day.',
         export: 'Export Backup (JSON)', import: 'Import Backup',
         exported: 'Backup file created.', imported: 'Data restored.',
-        importBad: 'This file is not a valid backup. Nothing was changed.',
+        importBad: 'This file is not a valid backup.',
         importConfirm: 'This replaces ALL current data. Products: {items}, sales: {sales}. Continue?',
-        saveFail: 'Could not save. Storage may be full or blocked.'
+        saveFail: 'Could not save.'
       }
     };
 
@@ -309,72 +353,83 @@
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const clone = o => JSON.parse(JSON.stringify(o));
 
-    function isNum(n) { return typeof n === 'number' && Number.isFinite(n) && n >= 0; }
-    function isText(s) { return typeof s === 'string' && s.trim().length > 0; }
-    function validItem(i) { return i && Number.isInteger(i.id) && i.id > 0 && isText(i.am) && isText(i.en) && isNum(i.price) && isNum(i.qty); }
-    function validSale(s) {
-      return s && isText(s.id) && isText(s.at) && !isNaN(Date.parse(s.at)) && isText(s.am) && isText(s.en) &&
-        isNum(s.price) && isNum(s.qty) && isNum(s.total);
-    }
-    function validData(d) {
-      return !!d && Array.isArray(d.items) && d.items.every(validItem) &&
-        new Set(d.items.map(i => i.id)).size === d.items.length &&
-        isNum(d.salesTotal) && (d.salesLog === undefined || (Array.isArray(d.salesLog) && d.salesLog.every(validSale)));
-    }
-
     function normalize(d) {
       const s = { ...clone(defaultData), ...d };
       if (s.lang !== 'en') s.lang = 'am';
       if (!['owner', 'storekeeper', 'cashier'].includes(s.role)) s.role = 'owner';
-      if (!Array.isArray(s.items)) s.items = clone(defaultData.items);
-      s.salesLog = Array.isArray(s.salesLog) ? s.salesLog.filter(validSale) : [];
+      if (!Array.isArray(s.items) || !s.items.length) s.items = clone(defaultData.items);
+      s.salesLog = Array.isArray(s.salesLog) ? s.salesLog : [];
+      s.credits = Array.isArray(s.credits) ? s.credits : [];
       s.salesTotal = Number(s.salesTotal) || 0;
       return s;
     }
 
     function loadState() {
-      let raw = null;
       try {
-        raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? normalize(JSON.parse(raw)) : clone(defaultData);
-      } catch {
-        // Keep a copy of unreadable data so the next save cannot destroy it.
-        try { if (raw) localStorage.setItem(CORRUPT_KEY, raw); } catch {}
-        return clone(defaultData);
-      }
+      } catch { return clone(defaultData); }
     }
     let state = loadState();
-
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
       catch { alert(tr().saveFail); return false; }
     }
-    // Re-read before changing data, so a second open tab is not overwritten.
-    function refreshState() { state = loadState(); }
 
-    function toggleLang() { refreshState(); state.lang = state.lang === 'am' ? 'en' : 'am'; saveState(); clearMessages(); render(); }
-    function setRole(role) { refreshState(); state.role = role; saveState(); clearMessages(); render(); }
-    function clearMessages() { ['addMsg', 'backupMsg', 'shareMsg'].forEach(id => { $(id).textContent = ''; }); }
+    function toggleLang() { state.lang = state.lang === 'am' ? 'en' : 'am'; saveState(); render(); }
+    function setRole(role) { state.role = role; saveState(); render(); }
     function showMsg(id, text, isError) { $(id).textContent = text; $(id).classList.toggle('error', !!isError); }
 
     function recordSale() {
       const id = Number($('saleItem').value);
       const qty = Number($('saleQty').value);
+      const payMethod = $('salePayMethod').value;
+      const customer = $('saleCustomer').value.trim();
       if (!Number.isInteger(qty) || qty < 1) { alert(tr().badQty); return; }
-      refreshState();
+      if (payMethod === 'Credit' && !customer) { alert(tr().needCustomer); return; }
       const item = state.items.find(x => x.id === id);
-      if (!item || item.qty < qty) { alert(tr().noStock); render(); return; }
+      if (!item || item.qty < qty) { alert(tr().noStock); return; }
       item.qty = round2(item.qty - qty);
       const total = round2(item.price * qty);
-      state.salesTotal = round2(state.salesTotal + total);
+      const saleId = 'S' + Date.now().toString(36).toUpperCase();
+      if (payMethod !== 'Credit') state.salesTotal = round2(state.salesTotal + total);
       state.salesLog.unshift({
-        id: 'S' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase(),
-        at: new Date().toISOString(),
-        itemId: item.id, am: item.am, en: item.en, price: item.price, qty, total
+        id: saleId, at: new Date().toISOString(),
+        itemId: item.id, am: item.am, en: item.en, price: item.price, qty, total, payMethod, customer
       });
+      if (payMethod === 'Credit') {
+        state.credits.unshift({
+          id: 'C' + Date.now().toString(36).toUpperCase(),
+          saleId, customer, am: item.am, en: item.en, balance: total, paid: false, at: new Date().toISOString()
+        });
+      }
       if (state.salesLog.length > MAX_LOG) state.salesLog.length = MAX_LOG;
-      if (!saveState()) refreshState();
-      else $('saleQty').value = 1;
+      saveState();
+      $('saleQty').value = 1;
+      $('saleCustomer').value = '';
+      render();
+    }
+
+    function settleCredit(id) {
+      const c = state.credits.find(x => x.id === id);
+      if (!c || c.paid) return;
+      c.paid = true;
+      state.salesTotal = round2(state.salesTotal + c.balance);
+      c.balance = 0;
+      saveState();
+      render();
+    }
+
+    function editPrice(id) {
+      if (state.role !== 'owner') return;
+      const item = state.items.find(x => x.id === id);
+      if (!item) return;
+      const val = prompt(tr().editPrice + ' (' + item[state.lang] + '):', item.price);
+      if (val === null) return;
+      const num = round2(Number(val));
+      if (!Number.isFinite(num) || num <= 0) { alert(tr().addInvalid); return; }
+      item.price = num;
+      saveState();
       render();
     }
 
@@ -382,11 +437,10 @@
       const id = Number($('restockItem').value);
       const qty = Number($('restockQty').value);
       if (!Number.isInteger(qty) || qty < 1) { alert(tr().badQty); return; }
-      refreshState();
       const item = state.items.find(x => x.id === id);
       if (!item) return;
       item.qty = round2(item.qty + qty);
-      if (!saveState()) refreshState();
+      saveState();
       render();
     }
 
@@ -395,17 +449,16 @@
       const am = $('newNameAm').value.trim();
       const en = $('newNameEn').value.trim();
       const price = round2(Number($('newPrice').value));
-      const qtyRaw = $('newQty').value.trim();
-      const qty = Number(qtyRaw);
-      if (!am || !en || !(price > 0) || !Number.isFinite(price) || qtyRaw === '' || !Number.isInteger(qty) || qty < 0) {
+      const qty = Number($('newQty').value.trim());
+      if (!am || !en || !(price > 0) || !Number.isInteger(qty) || qty < 0) {
         showMsg('addMsg', tr().addInvalid, true); return;
       }
-      refreshState();
-      const same = (a, b) => a.trim().toLowerCase() === b.toLowerCase();
-      if (state.items.some(i => same(i.am, am) || same(i.en, en))) { showMsg('addMsg', tr().duplicate, true); return; }
+      if (state.items.some(i => i.am.toLowerCase() === am.toLowerCase() || i.en.toLowerCase() === en.toLowerCase())) {
+        showMsg('addMsg', tr().duplicate, true); return;
+      }
       const id = state.items.reduce((max, i) => Math.max(max, i.id), 0) + 1;
       state.items.push({ id, am, en, price, qty });
-      if (!saveState()) { refreshState(); render(); return; }
+      saveState();
       $('addForm').reset();
       render();
       showMsg('addMsg', tr().added);
@@ -417,7 +470,10 @@
     }
     function todayTotal() {
       const today = new Date().toDateString();
-      return round2(state.salesLog.filter(s => new Date(s.at).toDateString() === today).reduce((sum, s) => sum + s.total, 0));
+      return round2(state.salesLog.filter(s => s.payMethod !== 'Credit' && new Date(s.at).toDateString() === today).reduce((sum, s) => sum + s.total, 0));
+    }
+    function openCreditTotal() {
+      return round2(state.credits.filter(c => !c.paid).reduce((sum, c) => sum + c.balance, 0));
     }
 
     function receiptString(s) {
@@ -426,6 +482,7 @@
         t.title, t.receipt, '------------------------------',
         `${t.receiptNo}: ${s.id}`,
         `${t.date}: ${formatDate(s.at)}`,
+        `${t.pay}: ${s.payMethod || 'Cash'}${s.customer ? ' (' + s.customer + ')' : ''}`,
         `${t.name}: ${s[state.lang]}`,
         `${t.qty}: ${s.qty}`,
         `${t.unit}: ${money(s.price)} ETB`,
@@ -455,7 +512,6 @@
     }
 
     function exportData() {
-      refreshState();
       const payload = { app: STORAGE_KEY, exportedAt: new Date().toISOString(), data: state };
       const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       const a = document.createElement('a');
@@ -467,32 +523,23 @@
     }
 
     function importData(event) {
-      const input = event.target;
-      const file = input.files && input.files[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        input.value = '';
-        let data;
+        event.target.value = '';
         try {
-          if (file.size > 5 * 1024 * 1024) throw new Error('too large');
           const parsed = JSON.parse(reader.result);
-          data = parsed && parsed.app === STORAGE_KEY ? parsed.data : parsed;
-          if (!validData(data)) throw new Error('invalid');
-        } catch { showMsg('backupMsg', tr().importBad, true); return; }
-        const question = tr().importConfirm
-          .replace('{items}', data.items.length).replace('{sales}', (data.salesLog || []).length);
-        if (!confirm(question)) return;
-        refreshState();
-        const { lang, role } = state;
-        try { localStorage.setItem(SAFETY_KEY, JSON.stringify(state)); }
-        catch { alert(tr().saveFail); return; }
-        state = normalize({ ...data, salesLog: data.salesLog || [], lang, role });
-        if (!saveState()) { refreshState(); render(); return; }
-        render();
-        showMsg('backupMsg', tr().imported);
+          const data = parsed && parsed.app === STORAGE_KEY ? parsed.data : parsed;
+          if (!data || !Array.isArray(data.items)) throw new Error('invalid');
+          if (!confirm(tr().importConfirm.replace('{items}', data.items.length).replace('{sales}', (data.salesLog || []).length))) return;
+          localStorage.setItem(SAFETY_KEY, JSON.stringify(state));
+          state = normalize(data);
+          saveState();
+          render();
+          showMsg('backupMsg', tr().imported);
+        } catch { showMsg('backupMsg', tr().importBad, true); }
       };
-      reader.onerror = () => { input.value = ''; showMsg('backupMsg', tr().importBad, true); };
       reader.readAsText(file);
     }
 
@@ -505,35 +552,48 @@
       const lowCount = state.items.filter(i => i.qty <= LOW_LIMIT).length;
       $('btnLowOnly').textContent = `${t.lowOnly} (${lowCount})`;
       $('btnLowOnly').classList.toggle('active', lowOnly);
-      $('btnLowOnly').setAttribute('aria-pressed', String(lowOnly));
       const rows = state.items.filter(i =>
         (!lowOnly || i.qty <= LOW_LIMIT) &&
         (!query || i.am.toLowerCase().includes(query) || i.en.toLowerCase().includes(query)));
       $('invBody').innerHTML = rows.map(i => {
         const isLow = i.qty <= LOW_LIMIT;
+        const editBtn = state.role === 'owner' ? `<button class="mini-btn" onclick="editPrice(${i.id})">${t.editPrice}</button>` : '-';
         return `<tr>
           <td>${esc(i[state.lang])}</td>
           <td>${money(i.price)}</td>
           <td>${esc(i.qty)}</td>
           <td><span class="badge ${isLow ? 'low' : 'ok'}">${isLow ? t.low : t.ok}</span></td>
+          <td>${editBtn}</td>
         </tr>`;
-      }).join('') || `<tr><td colspan="4">${t.none}</td></tr>`;
+      }).join('') || `<tr><td colspan="5">${t.none}</td></tr>`;
+    }
+
+    function renderCredits() {
+      const t = tr();
+      $('creditBody').innerHTML = state.credits.map(c => `<tr>
+        <td>${esc(c.customer)}</td>
+        <td>${esc(c[state.lang])}</td>
+        <td>${money(c.balance)}</td>
+        <td><span class="badge ${c.paid ? 'paid' : 'unpaid'}">${c.paid ? t.paid : t.unpaid}</span></td>
+        <td>${c.paid ? '' : `<button class="mini-btn primary" onclick="settleCredit('${esc(c.id)}')">${t.settle}</button>`}</td>
+      </tr>`).join('') || `<tr><td colspan="5">${t.noCredit}</td></tr>`;
     }
 
     function renderSales() {
       const t = tr();
       const last = state.salesLog[0];
       $('lastReceipt').textContent = last
-        ? `${t.receiptPrefix}${last[state.lang]} × ${last.qty} = ${money(last.total)} ETB`
+        ? `${t.receiptPrefix}${last[state.lang]} × ${last.qty} = ${money(last.total)} ETB (${last.payMethod || 'Cash'})`
         : t.noSale;
       $('btnLastReceipt').classList.toggle('hidden', !last);
       $('logBody').innerHTML = state.salesLog.slice(0, logLimit).map(s => `<tr>
           <td>${formatDate(s.at)}</td>
           <td>${esc(s[state.lang])}</td>
           <td>${esc(s.qty)}</td>
+          <td>${esc(s.payMethod || 'Cash')}</td>
           <td>${money(s.total)}</td>
-          <td><button data-sale="${esc(s.id)}">${t.view}</button></td>
-        </tr>`).join('') || `<tr><td colspan="5">${t.noSale}</td></tr>`;
+          <td><button class="mini-btn" data-sale="${esc(s.id)}">${t.view}</button></td>
+        </tr>`).join('') || `<tr><td colspan="6">${t.noSale}</td></tr>`;
       $('btnMore').classList.toggle('hidden', state.salesLog.length <= logLimit);
     }
 
@@ -542,11 +602,13 @@
       document.documentElement.lang = state.lang;
       document.title = t.title;
       const labels = {
-        shopTitle: t.title, shopSub: t.sub, lblItems: t.items, lblStockVal: t.stockVal, lblSales: t.sales,
-        saleTitle: t.saleTitle, btnSell: t.sell, stockAddTitle: t.stockAddTitle, btnRestock: t.restock,
-        invTitle: t.invTitle, thName: t.name, thPrice: t.price, thQty: t.qty, thStatus: t.status,
+        shopTitle: t.title, shopSub: t.sub, lblItems: t.items, lblStockVal: t.stockVal, lblSales: t.sales, lblCredit: t.creditLbl,
+        saleTitle: t.saleTitle, btnSell: t.sell, creditTitle: t.creditTitle,
+        thCredName: t.credName, thCredItem: t.name, thCredAmt: t.credAmt, thCredStatus: t.credStatus,
+        stockAddTitle: t.stockAddTitle, btnRestock: t.restock,
+        invTitle: t.invTitle, thName: t.name, thPrice: t.price, thQty: t.qty, thStatus: t.status, thAction: t.action,
         'role-owner': t.owner, 'role-storekeeper': t.storekeeper, 'role-cashier': t.cashier,
-        logTitle: t.logTitle, thDate: t.date, thLogItem: t.name, thLogQty: t.qty, thTotal: t.total,
+        logTitle: t.logTitle, thDate: t.date, thLogItem: t.name, thLogQty: t.qty, thPay: t.pay, thTotal: t.total,
         btnMore: t.more, btnLastReceipt: t.viewLast, btnPrint: t.print, btnShare: t.share, btnClose: t.close,
         addTitle: t.addTitle, lblNameAm: t.nameAm, lblNameEn: t.nameEn, lblNewPrice: t.price,
         lblNewQty: t.initQty, btnAdd: t.add,
@@ -554,11 +616,6 @@
       };
       for (const [id, text] of Object.entries(labels)) $(id).textContent = text;
       $('searchInput').placeholder = t.search;
-      $('searchInput').setAttribute('aria-label', t.search);
-      $('saleItem').setAttribute('aria-label', t.name);
-      $('saleQty').setAttribute('aria-label', t.qty);
-      $('restockItem').setAttribute('aria-label', t.name);
-      $('restockQty').setAttribute('aria-label', t.qty);
 
       ['owner', 'storekeeper', 'cashier'].forEach(r => {
         $('role-' + r).classList.toggle('active', state.role === r);
@@ -567,6 +624,7 @@
       const hide = (id, hidden) => $(id).classList.toggle('hidden', hidden);
       hide('cashierPanel', state.role === 'storekeeper');
       hide('salesLogPanel', state.role === 'storekeeper');
+      hide('creditPanel', state.role === 'storekeeper');
       hide('storePanel', state.role === 'cashier');
       hide('addPanel', state.role === 'cashier');
       hide('backupPanel', state.role !== 'owner');
@@ -576,6 +634,7 @@
       $('statStockVal').textContent = money(stockValue);
       $('statSales').textContent = money(todayTotal());
       $('statAllTime').textContent = `${t.allTime}: ${money(state.salesTotal)}`;
+      $('statCredit').textContent = money(openCreditTotal());
 
       const optionsHtml = state.items.map(i => `<option value="${i.id}">${esc(i[state.lang])}</option>`).join('');
       [$('saleItem'), $('restockItem')].forEach(sel => {
@@ -585,8 +644,8 @@
       });
 
       renderInventory();
+      renderCredits();
       renderSales();
-      if (openSale) $('receiptText').textContent = receiptString(openSale);
     }
 
     $('logBody').addEventListener('click', e => {
@@ -594,8 +653,6 @@
       if (btn) openReceipt(btn.dataset.sale);
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReceipt(); });
-    window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { refreshState(); render(); } });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
     render();
   </script>
 </body>

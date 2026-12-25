@@ -1,0 +1,17 @@
+{
+  "name": "Negash Supermarket — Gambella",
+  "short_name": "Negash",
+  "description": "Sales, inventory and staff management",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "am",
+  "background_color": "#fbf6ea",
+  "theme_color": "#0b6664",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

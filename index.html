@@ -6,7 +6,11 @@
   <meta name="theme-color" content="#0b6664" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fef3c7' font-family='sans-serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
   <title>Negash Supermarket — Gambella</title>
   <style>
     :root {
@@ -227,6 +231,21 @@
     #toast { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 30; max-width: 520px; margin: 0 auto; background: #084a4a; color: #fff; padding: 12px 16px; border-radius: 12px; font-weight: 600; text-align: center; }
     @media (max-width: 600px) { header { position: static; } }
     @media print { #toast { display: none !important; } }
+    img.logo { padding: 0; background: none; }
+    .doc-logo { display: block; width: 64px; height: 64px; margin: 0 auto 8px; }
+    .auth-logo { display: block; width: 104px; height: 104px; margin: 0 auto 10px; }
+    #syncChip { font-size: 0.8rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #fff; color: #475569; }
+    #syncChip.good { color: #15803d; } #syncChip.warn { color: #92400e; background: #fef3c7; }
+    .modal-box.wide { max-width: 960px; }
+    #reportHtml { overflow-x: auto; }
+    ol.guide { padding-left: 20px; line-height: 1.6; margin: 0; }
+    @media print {
+      .modal-box.wide { max-width: none; }
+      #reportHtml { overflow: visible; }
+      #reportHtml table { font-size: 9pt; }
+      #reportHtml th, #reportHtml td { padding: 3px; border-bottom: 1px solid #999; }
+      .doc-logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
@@ -238,13 +257,14 @@
   </div>
   <header>
     <div class="brand">
-      <div class="logo">N</div>
+      <img class="logo" alt="Negash" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23084a4a%22/%3E%3Crect%20x%3D%22180%22%20y%3D%2296%22%20width%3D%22152%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%230f7a55%22/%3E%3Crect%20x%3D%22172%22%20y%3D%2288%22%20width%3D%22168%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%23f2b134%22/%3E%3Crect%20x%3D%22122%22%20y%3D%22140%22%20width%3D%22268%22%20height%3D%22214%22%20rx%3D%228%22%20fill%3D%22%230b5f47%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22130%22%20width%3D%22288%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23f2b134%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22222%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22266%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22306%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22346%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22222%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22266%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22306%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22346%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22222%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22266%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22306%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22346%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Cpath%20d%3D%22M122%20296h268l14%2030H108z%22%20fill%3D%22%23f2b134%22/%3E%3Crect%20x%3D%22226%22%20y%3D%22326%22%20width%3D%2260%22%20height%3D%2248%22%20fill%3D%22%23fff7dc%22/%3E%3Cpath%20d%3D%22M256%20326v48%22%20stroke%3D%22%230b5f47%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22336%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22304%22%20y%3D%22336%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22370%22%20width%3D%22332%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23f2b134%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22440%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22bold%22%20font-size%3D%2266%22%20fill%3D%22%23fff7dc%22%3ENegash%3C/text%3E%3C/svg%3E">
       <div>
         <h1 id="shopTitle">ነጋሽ ሱፐርማርኬት — ጋምቤላ</h1>
         <small id="shopSub">የዕለት ሽያጭ፣ ክምችት፣ ክፍያ እና የደንበኛ ዕዳ ዳሽቦርድ</small>
       </div>
     </div>
     <div class="controls">
+      <span id="syncChip" role="status"></span>
       <button id="bgBtn" onclick="toggleBackground()" aria-pressed="false"></button>
       <button id="langBtn" onclick="toggleLang()">EN / አማ</button>
     </div>
@@ -277,7 +297,9 @@
   <div id="toast" class="hidden" role="status"></div>
   <div class="modal hidden" id="receiptModal" role="dialog" aria-modal="true" onclick="if (event.target === this) closeModal()">
     <div class="modal-box">
+      <img class="doc-logo" alt="Negash" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23084a4a%22/%3E%3Crect%20x%3D%22180%22%20y%3D%2296%22%20width%3D%22152%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%230f7a55%22/%3E%3Crect%20x%3D%22172%22%20y%3D%2288%22%20width%3D%22168%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%23f2b134%22/%3E%3Crect%20x%3D%22122%22%20y%3D%22140%22%20width%3D%22268%22%20height%3D%22214%22%20rx%3D%228%22%20fill%3D%22%230b5f47%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22130%22%20width%3D%22288%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23f2b134%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22222%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22266%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22306%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22346%22%20y%3D%22176%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22222%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22266%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22306%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22346%22%20y%3D%22218%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22222%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22266%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22306%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23f4c95d%22/%3E%3Crect%20x%3D%22346%22%20y%3D%22260%22%20width%3D%2224%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Cpath%20d%3D%22M122%20296h268l14%2030H108z%22%20fill%3D%22%23f2b134%22/%3E%3Crect%20x%3D%22226%22%20y%3D%22326%22%20width%3D%2260%22%20height%3D%2248%22%20fill%3D%22%23fff7dc%22/%3E%3Cpath%20d%3D%22M256%20326v48%22%20stroke%3D%22%230b5f47%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22336%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%22304%22%20y%3D%22336%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23d9f2e6%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22370%22%20width%3D%22332%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23f2b134%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22440%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22bold%22%20font-size%3D%2266%22%20fill%3D%22%23fff7dc%22%3ENegash%3C/text%3E%3C/svg%3E">
       <div id="receiptText"></div>
+      <div id="reportHtml" class="hidden"></div>
       <div class="row-form">
         <button class="primary" id="btnPrint" onclick="window.print()"></button>
         <button class="amber" id="btnShare" onclick="shareReceipt()"></button>
@@ -334,7 +356,7 @@ const defaultItems = () => [
   { id: 4, am: 'ሲሚንቶ (50kg)', en: 'Cement (50kg)', price: 1450, qty: 9 },
   { id: 5, am: 'ሳሙና (ጥቅል)', en: 'Soap (Pack)', price: 320, qty: 35 }
 ];
-const LISTS = ['salesLog', 'credits', 'shiftCloses', 'cashMoves', 'users', 'audit', 'priceRequests', 'stockLog', 'orders', 'complaints', 'expenses'];
+const LISTS = ['salesLog', 'credits', 'shiftCloses', 'cashMoves', 'users', 'audit', 'priceRequests', 'stockLog', 'orders', 'complaints', 'expenses', 'grns'];
 
 // ---------- text: [Amharic, English] ----------
 const S = {
@@ -393,8 +415,45 @@ const S = {
   storage:['የተያዘ ማከማቻ (ከ5MB ግምት)','Storage used (of about 5 MB)'], lastBackup:['የመጨረሻ መጠባበቂያ','Last backup'], users:['መለያዎች','Accounts'], secure:['ደህንነቱ የተጠበቀ ግንኙነት','Secure context'], yes:['አዎ','Yes'], no2:['አይደለም','No'],
   a_setup:['ባለቤት ተፈጠረ','Owner set up'], a_login:['ገባ','Signed in'], a_logout:['ወጣ','Signed out'], a_loginFail:['ያልተሳካ መግቢያ','Failed sign-in'], a_secret:['ሚስጥር ተቀየረ','Secret changed'], a_userAdd:['መለያ ተፈጠረ','Account created'], a_userDel:['መለያ ተሰረዘ','Account deleted'], a_userReset:['ሚስጥር ዳግም ተጀመረ','Secret reset'],
   a_sale:['ሽያጭ','Sale'], a_held:['ሽያጭ ተይዟል','Sale held'], a_approve:['ጸደቀ','Approved'], a_reject:['ውድቅ ተደረገ','Rejected'], a_void:['Void','Void'], a_repay:['ዕዳ ተከፈለ','Credit repaid'], a_stockIn:['እቃ ገቢ','Stock-In'], a_stocktake:['ቆጠራ','Stocktake'], a_aisle:['መደርደሪያ','Aisle set'], a_product:['እቃ ተጨመረ','Product added'], a_price:['ዋጋ ተቀየረ','Price changed'], a_request:['ጥያቄ','Request'],
-  a_shiftClose:['ሺፍት ተዘጋ','Shift closed'], a_shiftConfirm:['ሺፍት ተረጋገጠ','Shift confirmed'], a_order:['ትዕዛዝ','Order'], a_complaint:['ቅሬታ','Complaint'], a_expense:['ወጪ','Expense'], a_settings:['ቅንብር ተቀየረ','Settings changed'], a_export:['ኤክስፖርት','Export'], a_import:['ኢምፖርት','Import'], a_reset:['መረጃ ተጸዳ','Data reset'], a_resetSales:['ሽያጭና ሺፍት ተጸዳ','Sales & shifts reset'], a_resetFactory:['ሙሉ ዳግም ማስጀመር','Factory reset'], a_resetFail:['ያልተሳካ Reset ሙከራ','Failed reset attempt'], a_secretFail:['ያልተሳካ ሚስጥር ቅየራ','Failed secret change']
+  a_shiftClose:['ሺፍት ተዘጋ','Shift closed'], a_shiftConfirm:['ሺፍት ተረጋገጠ','Shift confirmed'], a_order:['ትዕዛዝ','Order'], a_complaint:['ቅሬታ','Complaint'], a_expense:['ወጪ','Expense'], a_settings:['ቅንብር ተቀየረ','Settings changed'], a_export:['ኤክስፖርት','Export'], a_import:['ኢምፖርት','Import'], a_reset:['መረጃ ተጸዳ','Data reset'], a_resetSales:['ሽያጭና ሺፍት ተጸዳ','Sales & shifts reset'], a_resetFactory:['ሙሉ ዳግም ማስጀመር','Factory reset'], a_resetFail:['ያልተሳካ Reset ሙከራ','Failed reset attempt'], a_secretFail:['ያልተሳካ ሚስጥር ቅየራ','Failed secret change'],
+  ref:['የማጣቀሻ ቁጥር (TeleBirr/CBE)','Reference no. (TeleBirr/CBE)'], needRef:['የTeleBirr/CBE ማጣቀሻ ቁጥር ያስገቡ (6–30 ፊደል/ቁጥር)።','Enter the TeleBirr/CBE reference number (6–30 letters/digits).'], dupRef:['ይህ ማጣቀሻ ቁጥር ቀድሞ ተመዝግቧል።','This reference number was already used.'], refundRef:['የተመላሽ ማጣቀሻ ቁጥር፦','Refund reference number:'],
+  scan:['ባርኮድ / SKU ይቃኙ','Scan / type barcode or SKU'], find:['ፈልግ','Find'], noCode:['በዚህ ኮድ እቃ አልተገኘም።','No product has that code.'], sku:['SKU','SKU'], barcode:['ባርኮድ','Barcode'], codes:['SKU፣ ባርኮድ እና መደርደሪያ','SKU, barcode & aisle'],
+  grn:['የእቃ መረከቢያ (GRN)','Goods Received Note (GRN)'], supplier:['አቅራቢ','Supplier'], invoice:['የአቅራቢ ደረሰኝ ቁጥር','Supplier invoice no.'], cost:['የግዢ ዋጋ','Unit cost'], addLine:['መስመር ጨምር','Add line'], postGrn:['GRN መዝግብ','Post GRN'], grnNeed:['አቅራቢና ቢያንስ አንድ መስመር ያስፈልጋል።','Enter a supplier and at least one line.'], signature:['ፊርማ','Signature'],
+  voidReqs:['የVoid ጥያቄዎች','Void requests'], voidWaiting:['Void በመጠበቅ','Void pending'], sentVoid:['የVoid ጥያቄ ለማጽደቅ ተልኳል። እስኪጸድቅ ገንዘብ አይመልሱ።','Void request sent. Do not refund until approved.'],
+  csvTitle:['CSV / Excel እና ህትመት','CSV / Excel & print views'], printPdf:['አትም / PDF','Print / PDF'], ds_sales:['ሽያጮች','Sales'], ds_products:['እቃዎች','Products'], ds_creditList:['የደንበኛ ዕዳ','Customer credit'], ds_shifts:['Z-ሪፖርቶች','Z-Reports'], ds_grnList:['የእቃ ገቢ (GRN)','Goods received'], ds_auditList:['ኦዲት','Audit log'], grnList:['የተመዘገቡ GRN','Posted GRNs'],
+  creditList:['ዕዳ','Credit'], shifts:['ሺፍት','Shifts'], auditList:['ኦዲት','Audit'], confirmed_h:['ያረጋገጠ','Confirmed by'],
+  demoHint:['የማሳያ ሽያጭ፣ ዕዳ፣ ሺፍት፣ GRN እና 5ቱን የማሳያ እቃዎች (ዋጋ ወይም ብዛት የቀየሩባቸውም ቢሆን) ያጸዳል። መጠባበቂያ መጀመሪያ ይወርዳል።','Removes trial sales, credit, shifts, GRNs and the 5 sample products, even if you edited their price or quantity. A backup downloads first.'], resetDemo:['የማሳያ መረጃ አጽዳ','Reset / Clear Demo Data'], demoWarn:['የማሳያ መረጃ ይጸዳል (ያልተከፈለ ዕዳ {a} ETB ጨምሮ)።','Demo data will be cleared (including {a} ETB unpaid credit).'], allDevices:['ይህ በሁሉም የተገናኙ መሣሪያዎች ላይ ይጸዳል።','This clears the data on ALL synced devices.'],
+  syncLbl:['ማመሳሰል','Sync'], syncOff:['ማመሳሰል አልተዘጋጀም (ይህ መሣሪያ ብቻ)','Sync not set up (this device only)'], syncOk:['ተመሳስሏል','Synced'], syncing:['በማመሳሰል ላይ…','Syncing…'], offline:['ከመስመር ውጭ','Offline'], waiting:['የሚጠብቁ ለውጦች','changes waiting'], syncErr:['የማመሳሰል ስህተት','Sync error'],
+  syncTitle:['የብዙ መሣሪያ ማመሳሰል','Multi-device sync'], syncHint:['sync-server.gs በGoogle Sheet ላይ ይጫኑ፤ ከዚያ አድራሻውንና ሚስጥር ቁልፉን እዚህ ያስገቡ። ቁልፉ ያለው ሰው ሁሉንም መረጃ ማንበብና መቀየር ይችላል።','Deploy sync-server.gs on a Google Sheet, then enter its web app URL and key. Anyone holding the key can read and change all data.'],
+  syncUrl:['የWeb app አድራሻ (URL)','Web app URL'], syncKey:['የማመሳሰል ሚስጥር ቁልፍ','Sync key'], host:['ከዚህ መሣሪያ ጀምር','Start sync from this device'], join:['ካለው ሱቅ ጋር አገናኝ','Join existing shop'], syncNow:['አሁን አመሳስል','Sync now'], leave:['ማመሳሰል አቋርጥ','Disconnect'],
+  hostBusy:['ይህ Sheet ቀድሞ መረጃ አለው። «አገናኝ» ይጠቀሙ።','That sheet already has data. Use “Join existing shop”.'], joinEmpty:['ይህ Sheet ባዶ ነው። መጀመሪያ ከዋናው መሣሪያ ይጀምሩ።','That sheet is empty. Start sync from the main device first.'], joinWarn:['የዚህ መሣሪያ መረጃ በሱቁ መረጃ ይተካል። መጠባበቂያ ይወርዳል። ይቀጥሉ?','This device’s data will be replaced by the shop’s data. A backup downloads first. Continue?'], badSync:['አድራሻው https://script.google.com/… እና ቁልፉ ቢያንስ 12 ፊደል መሆን አለበት።','URL must be https://script.google.com/… and the key at least 12 characters.'], leaveAsk:['ማመሳሰል ይቋረጥ? ያልተላኩ ለውጦች አይላኩም።','Disconnect sync? Unsent changes will not be sent.'], importSync:['መጠባበቂያ ከመመለስዎ በፊት ማመሳሰሉን ያቋርጡ።','Disconnect sync before importing a backup.'],
+  till:['የገንዘብ መቀበያ (Till) ስም','Till name'], review:['መፈተሽ ያለባቸው','Needs review'], negStock:['ክምችት ከዜሮ በታች፦','Negative stock:'], twice:['ሁለት ጊዜ የተመዘገበ፦','Recorded twice:'], guide:['መመሪያ','Guide'],
+  a_grn:['GRN','GRN'], a_voidRequest:['Void ተጠየቀ','Void requested'], a_resetDemo:['የማሳያ መረጃ ተጸዳ','Demo data cleared'], a_sync:['ማመሳሰል','Sync']
 };
+
+const GUIDE = [
+  [['ባለቤት፦ መጀመሪያ ቀን','Owner: first day'], [
+    ['የባለቤት መለያ ይፍጠሩ፤ ሁለተኛ የባለቤት መለያም ይጨምሩ።','Create your Owner account, then add a second Owner as a spare.'],
+    ['በ«ቅንብሮች» የTill ስምና ማመሳሰል ያዘጋጁ።','In Settings, name the till and set up sync.'],
+    ['ሙከራ ካደረጉ በኋላ «የማሳያ መረጃ አጽዳ» ይጠቀሙ።','After practising, use Clear Demo Data.'],
+    ['እውነተኛ እቃዎችን ከSKU/ባርኮድ ጋር ያስገቡ፤ የሠራተኞች መለያ ይፍጠሩ።','Enter real products with SKU/barcode and create staff accounts.'],
+    ['በየቀኑ ማጽደቂያዎችን፣ ልዩነቶችንና መጠባበቂያን ይፈትሹ።','Daily: check approvals, variances and take a backup.']]],
+  [['ገንዘብ ያዥ','Cashier'], [
+    ['በሠራተኛ ቁጥርና PIN ይግቡ።','Sign in with your Staff ID and PIN.'],
+    ['ባርኮድ ይቃኙ፣ ብዛትና ክፍያ ይምረጡ፣ «ሽያጭ መዝግብ» ይጫኑ።','Scan, set quantity and payment, then Record sale.'],
+    ['ለTeleBirr/CBE ገንዘቡ መግባቱን አረጋግጠው ማጣቀሻ ቁጥር ያስገቡ።','For TeleBirr/CBE, check the money arrived and enter the reference.'],
+    ['«በመጠበቅ ላይ» ከሆነ እስኪጸድቅ ገንዘብ አይቀበሉ አይመልሱ።','If something is pending, do not take or refund money until approved.'],
+    ['ሺፍት ሲያልቅ ገንዘቡን ቆጥረው «ሺፍት ዝጋ»።','At shift end, count the drawer and Close shift.']]],
+  [['የመጋዘን ሠራተኛ','Storekeeper'], [
+    ['እቃ ሲገባ GRN ይሙሉ፤ አትመው ያስፈርሙ።','Record deliveries with a GRN, print and sign it.'],
+    ['በየጊዜው ቆጠራ ያድርጉ፤ ዝቅተኛ ክምችትን ያሳውቁ።','Count stock regularly and report low items.']]],
+  [['ሒሳብ ባለሙያ እና ተቆጣጣሪ','Accountant & Supervisor'], [
+    ['ሒሳብ፦ ማጣቀሻ ቁጥሮችን ከTeleBirr/ባንክ መግለጫ ጋር ያመሳክሩ።','Accountant: match references against TeleBirr and bank statements.'],
+    ['ተቆጣጣሪ፦ ሺፍቶችን ያረጋግጡ፤ ቅሬታዎችን ይመዝግቡ።','Supervisor: confirm shift closes and log complaints.']]],
+  [['ኢንተርኔት ሲቋረጥ','When the internet is down'], [
+    ['ሥራዎን ይቀጥሉ፤ ለውጦች ተቀምጠው ኢንተርኔት ሲመለስ ይላካሉ።','Keep working; changes are queued and sent when the connection returns.'],
+    ['ከመዝጋትዎ በፊት ሁኔታው «ተመሳስሏል» መሆኑን ይመልከቱ። የማሰሻ መረጃ አያጽዱ።','Before closing for the day, check it shows Synced. Never clear browser data.']]]
+];
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -414,7 +473,7 @@ const when = iso => { if (!iso) return '—'; const d = new Date(iso), p = n => 
 function normalize(d) {
   const s = { lang: 'am', role: 'owner', salesTotal: 0, ...d };
   if (s.lang !== 'en') s.lang = 'am';
-  if (!Array.isArray(s.items) || !s.items.length) s.items = defaultItems();
+  if (!Array.isArray(s.items)) s.items = defaultItems();
   LISTS.forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
   const def = defaultSettings();
   s.settings = { ...def, ...(s.settings || {}), roles: { ...def.roles, ...(s.settings?.roles || {}) } };
@@ -428,7 +487,12 @@ function loadState() {
 }
 let state = loadState();
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+  try {
+    const before = localStorage.getItem(STORAGE_KEY);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    queueChange(before);
+    return true;
+  }
   catch { alert(t('saveFail')); return false; }
 }
 function refresh() { state = loadState(); }
@@ -534,8 +598,8 @@ const openCreditTotal = () => round2(state.credits.filter(c => !c.paid).reduce((
 const reserved = id => state.salesLog.filter(s => s.itemId === id && !s.voided && (s.status === 'held' || s.stockPending)).reduce((a, s) => a + s.qty, 0);
 const available = i => round2(i.qty - reserved(i.id));
 // A sale voided with a refund stays in "sales" and is taken off under "refunds".
-function report(from, userId) {
-  const inRange = x => Date.parse(x.at) > from && (!userId || x.userId === userId);
+function report(from, userId, till) {
+  const inRange = x => Date.parse(x.at) > from && (!userId || x.userId === userId) && (!till || onTill(x, till));
   const sales = state.salesLog.filter(s => isPosted(s) && inRange(s) && (!s.voided || s.refundMethod));
   const moves = state.cashMoves.filter(inRange);
   const sum = (list, k) => round2(list.reduce((a, b) => a + b[k], 0));
@@ -550,7 +614,9 @@ function report(from, userId) {
   return { methods, credit, collected: round2(METHODS.reduce((a, m) => a + methods[m].net, 0)) };
 }
 const startOf = unit => { const d = new Date(); d.setHours(0, 0, 0, 0); if (unit !== 'day') d.setDate(1); if (unit === 'year') d.setMonth(0); return d.getTime() - 1; };
-const shiftStart = () => state.shiftCloses[0] ? Date.parse(state.shiftCloses[0].at) : 0;
+const onTill = (x, till = TILL.id) => !x.till || x.till === till;
+const shiftStart = () => { const z = state.shiftCloses.find(x => onTill(x)); return z ? Date.parse(z.at) : 0; };
+const drawer = userId => report(shiftStart(), userId, TILL.id);
 
 // ---------- sales ----------
 function recordSale() {
@@ -560,22 +626,25 @@ function recordSale() {
     if (!item || !Number.isInteger(qty) || qty < 1) return fail('badQty');
     if (payMethod === 'Credit' && !customer) return fail('needCustomer');
     if (available(item) < qty) return fail('noStock');
+    const ref = needsRef(payMethod) ? val('saleRef').toUpperCase() : '';
+    if (needsRef(payMethod) && !/^[A-Z0-9\-]{6,30}$/.test(ref)) return fail('needRef');
+    if (ref && refUsed(payMethod, ref)) return fail('dupRef');
     const gross = round2(item.price * qty);
     const discount = state.settings.discount === 'approval' ? round2(num('saleDiscount') || 0) : 0;
     if (discount < 0 || discount >= gross) return fail('badDiscount');
     const sale = { id: uid('S'), at: now(), itemId: item.id, am: item.am, en: item.en, price: item.price, qty, discount,
-      total: round2(gross - discount), payMethod, customer, voided: false, userId: u.id, cashier: u.name };
+      total: round2(gross - discount), payMethod, customer, voided: false, userId: u.id, cashier: u.name, ref, till: TILL.id };
     const orderId = val('saleOrder');
     const order = state.orders.find(o => o.id === orderId && !o.done && o.itemId === item.id);
     if (order) order.done = true;
-    const escalate = !can('approveDiscount', u) && (discount > 0 || (payMethod === 'Credit' && sale.total > state.settings.creditLimit));
+    const escalate = !can('approveDiscount', u) && (discount > 0 || (payMethod === 'Credit' && owedBy(customer) + sale.total > state.settings.creditLimit));
     state.salesLog.unshift(sale);
     loadedOrder = null;
-    if (escalate) { sale.status = 'held'; log('held', `${sale.id} ${sale.total} ETB`); return 'held'; }
+    if (escalate) { sale.status = 'held'; log('held', `${sale.id} ${sale.total} ETB, discount ${discount}, ${payMethod} ${customer}`); return 'held'; }
     if (state.settings.stockRule === 'pending' && !can('approveStock', u)) sale.stockPending = true;
     else item.qty = round2(item.qty - qty);
     postMoney(sale);
-    log('sale', `${sale.id} ${sale.total} ETB ${payMethod}`);
+    log('sale', `${sale.id} ${sale.total} ETB ${payMethod} ${ref}${discount ? ' discount ' + discount : ''}`);
     return 'sold';
   });
 }
@@ -585,7 +654,7 @@ function postMoney(sale) {
 }
 function mayVoid(s, u = me()) {
   if (!s || s.voided || !isPosted(s)) return false;
-  return can('voidAny', u) || (can('voidOwn', u) && s.userId === u.id && Date.parse(s.at) > shiftStart());
+  return can('voidAny', u) || (can('voidOwn', u) && !s.voidRequest && s.userId === u.id && onTill(s) && Date.parse(s.at) > shiftStart());
 }
 function voidSale(id) {
   act(null, u => {
@@ -595,19 +664,41 @@ function voidSale(id) {
     if (!reason) return false;
     const cred = state.credits.find(c => c.saleId === sale.id);
     const collected = sale.payMethod !== 'Credit' || !!cred?.paid;
+    let method = '', ref = '';
     if (collected) {
       const original = sale.payMethod === 'Credit' ? (cred.paidMethod || 'Cash') : (sale.payMethod || 'Cash');
-      const method = val('refundMethod') || original;
+      method = val('refundMethod') || original;
+      if (needsRef(method)) {
+        ref = (prompt(t('refundRef')) || '').trim().toUpperCase();
+        if (!/^[A-Z0-9\-]{6,30}$/.test(ref)) return fail('needRef');
+      }
       if (!confirm(fill('refundAsk', { a: money(sale.total), m: t(method) }))) return false;
-      state.cashMoves.unshift({ id: uid('M'), at: now(), type: 'refund', method, amount: sale.total, saleId: sale.id, customer: sale.customer || '', userId: sale.userId || u.id });
-      sale.refundMethod = method;
-      state.salesTotal = Math.max(0, round2(state.salesTotal - sale.total));
-    } else if (cred) { cred.paid = true; cred.balance = 0; cred.voided = true; }
-    Object.assign(sale, { voided: true, voidReason: reason, voidedBy: u.name, voidedAt: now() });
-    if (sale.stockPending) sale.stockPending = false;
-    else { const item = state.items.find(x => x.id === sale.itemId); if (item) item.qty = round2(item.qty + sale.qty); }
-    log('void', `${sale.id}: ${reason}`);
+    }
+    const request = { reason, method, ref, by: u.name, at: now(), till: TILL.id };
+    if (!can('voidAny', u)) { sale.voidRequest = request; log('voidRequest', `${sale.id}: ${reason}`); return 'sentVoid'; }
+    applyVoid(sale, request, u);
     return 'voidDone';
+  });
+}
+function applyVoid(sale, r, approver) {
+  const cred = state.credits.find(c => c.saleId === sale.id);
+  if (sale.payMethod !== 'Credit' || cred?.paid) {
+    const method = r.method || cred?.paidMethod || sale.payMethod || 'Cash';
+    state.cashMoves.unshift({ id: uid('M'), at: now(), type: 'refund', method, ref: r.ref, amount: sale.total, saleId: sale.id, customer: sale.customer || '', userId: sale.userId || approver.id, till: r.till });
+    sale.refundMethod = method;
+    state.salesTotal = Math.max(0, round2(state.salesTotal - sale.total));
+  } else if (cred) { cred.paid = true; cred.balance = 0; cred.voided = true; }
+  Object.assign(sale, { voided: true, voidReason: r.reason, voidedBy: r.by, voidApprovedBy: approver.name, voidedAt: now(), voidRequest: null });
+  if (sale.stockPending) sale.stockPending = false;
+  else { const item = state.items.find(x => x.id === sale.itemId); if (item) item.qty = round2(item.qty + sale.qty); }
+  log('void', `${sale.id}: ${r.reason} (${r.by})`);
+}
+function decideVoid(id, ok) {
+  act('voidAny', u => {
+    const sale = state.salesLog.find(s => s.id === id);
+    if (!sale?.voidRequest || sale.voided) return false;
+    if (ok) applyVoid(sale, sale.voidRequest, u);
+    else { log('reject', `void ${sale.id}`); sale.voidRequest = null; }
   });
 }
 function approveSale(id, ok) {
@@ -635,8 +726,11 @@ function settleCredit(id) {
     if (!c || c.paid) return false;
     const method = val('repayMethod');
     if (!METHODS.includes(method)) return fail('chooseMethod');
+    const ref = needsRef(method) ? val('repayRef').toUpperCase() : '';
+    if (needsRef(method) && !/^[A-Z0-9\-]{6,30}$/.test(ref)) return fail('needRef');
+    if (ref && refUsed(method, ref)) return fail('dupRef');
     if (!confirm(fill('repayAsk', { n: c.customer, a: money(c.balance), m: t(method) }))) return false;
-    state.cashMoves.unshift({ id: uid('M'), at: now(), type: 'repayment', method, amount: c.balance, saleId: c.saleId, customer: c.customer, userId: u.id });
+    state.cashMoves.unshift({ id: uid('M'), at: now(), type: 'repayment', method, ref, till: TILL.id, amount: c.balance, saleId: c.saleId, customer: c.customer, userId: u.id });
     state.salesTotal = round2(state.salesTotal + c.balance);
     log('repay', `${c.customer} ${c.balance} ETB ${method}`);
     Object.assign(c, { paid: true, paidMethod: method, balance: 0 });
@@ -645,14 +739,39 @@ function settleCredit(id) {
 
 // ---------- products and stock ----------
 const pickItem = id => state.items.find(x => x.id === Number(val(id)));
-function stockIn() {
-  act('stock', u => {
-    const item = pickItem('inItem'), qty = num('inQty');
-    if (!item || !Number.isInteger(qty) || qty < 1) return fail('badQty');
-    item.qty = round2(item.qty + qty);
-    state.stockLog.unshift({ id: uid('K'), at: now(), type: 'stockIn', itemId: item.id, qty, by: u.name });
-    log('stockIn', `${item.en} +${qty}`);
+let grnDraft = [];
+function grnAdd() {
+  if (!can('stock')) return;
+  const item = pickItem('grnItem'), qty = num('grnQty'), cost = val('grnCost') === '' ? 0 : num('grnCost');
+  if (!item || !Number.isInteger(qty) || qty < 1 || !(cost >= 0)) return alert(t('badQty'));
+  grnDraft.push({ itemId: item.id, am: item.am, en: item.en, qty, cost });
+  grnHead = { supplier: val('grnSupplier'), invoice: val('grnInvoice') };
+  render();
+}
+let grnHead = { supplier: '', invoice: '' };
+function grnRemove(i) { grnDraft.splice(Number(i), 1); grnHead = { supplier: val('grnSupplier'), invoice: val('grnInvoice') }; render(); }
+function grnPost() {
+  let posted = '';
+  const done = act('stock', u => {
+    const supplier = val('grnSupplier').slice(0, 80), invoice = val('grnInvoice').slice(0, 40);
+    if (!supplier || !grnDraft.length) return fail('grnNeed');
+    const grn = { id: uid('G'), at: now(), supplier, invoice, lines: grnDraft, by: u.name };
+    for (const line of grnDraft) {
+      const item = state.items.find(x => x.id === line.itemId); if (!item) return fail('invalid');
+      item.qty = round2(item.qty + line.qty);
+      state.stockLog.unshift({ id: uid('K'), at: now(), type: 'stockIn', itemId: item.id, qty: line.qty, by: u.name, grn: grn.id });
+    }
+    state.grns.unshift(grn); posted = grn.id;
+    log('grn', `${grn.id} ${supplier} ${invoice} (${grnDraft.length})`);
   });
+  if (done) { grnDraft = []; grnHead = { supplier: '', invoice: '' }; render(); openModal({ type: 'grn', id: posted }); }
+}
+const codeTaken = (code, except) => !!code && state.items.some(i => i.id !== except && [i.sku, i.barcode].some(v => v && v.toLowerCase() === code.toLowerCase()));
+const byCode = code => state.items.find(i => [i.sku, i.barcode].some(v => v && v.toLowerCase() === code.trim().toLowerCase()));
+function scan() {
+  const item = byCode(val('scanCode'));
+  if (!item) return alert(t('noCode'));
+  $('saleItem').value = item.id; $('scanCode').value = ''; toast(item[state.lang]); $('saleQty').focus();
 }
 function stocktake() {
   act('stock', u => {
@@ -666,11 +785,15 @@ function stocktake() {
     log('stocktake', `${item.en} ${diff > 0 ? '+' : ''}${diff}`);
   });
 }
-function setAisle() {
+function setCodes() {
   act('stock', () => {
     const item = pickItem('aisleItem'); if (!item) return false;
-    item.aisle = val('aisleName').slice(0, 30);
-    log('aisle', `${item.en}: ${item.aisle}`);
+    const aisle = val('aisleName').slice(0, 30), sku = val('skuCode').slice(0, 30), barcode = val('barCode').slice(0, 40);
+    if (codeTaken(sku, item.id) || codeTaken(barcode, item.id)) return fail('duplicate');
+    if (aisle) item.aisle = aisle;
+    if (sku) item.sku = sku;
+    if (barcode) item.barcode = barcode;
+    log('aisle', `${item.en}: ${aisle} ${sku} ${barcode}`);
   });
 }
 function addProduct() {
@@ -678,11 +801,13 @@ function addProduct() {
     const am = val('npAm').slice(0, 80), en = val('npEn').slice(0, 80), price = round2(num('npPrice')), qty = num('npQty');
     if (!am || !en || !(price > 0) || !Number.isFinite(price) || !Number.isInteger(qty) || qty < 0) return fail('invalid');
     if (state.items.some(i => i.am.toLowerCase() === am.toLowerCase() || i.en.toLowerCase() === en.toLowerCase())) return fail('duplicate');
-    if (!can('priceEdit', u)) { state.priceRequests.unshift({ id: uid('R'), at: now(), type: 'product', data: { am, en, price, qty }, by: u.name, status: 'pending' }); log('request', en); return 'sentOwner'; }
-    insertItem({ am, en, price, qty }); log('product', `${en} ${price} ETB`);
+    const sku = val('npSku').slice(0, 30), barcode = val('npBar').slice(0, 40);
+    if (codeTaken(sku) || codeTaken(barcode)) return fail('duplicate');
+    if (!can('priceEdit', u)) { state.priceRequests.unshift({ id: uid('R'), at: now(), type: 'product', data: { am, en, price, qty, sku, barcode }, by: u.name, status: 'pending' }); log('request', en); return 'sentOwner'; }
+    insertItem({ am, en, price, qty, sku, barcode }); log('product', `${en} ${price} ETB`);
   });
 }
-function insertItem(d) { state.items.push({ id: state.items.reduce((m, i) => Math.max(m, i.id), 0) + 1, ...d }); }
+function insertItem(d) { state.items.push({ id: Date.now() * 100 + Math.floor(Math.random() * 100), ...d }); }
 function changePrice(id) {
   act(null, u => {
     const item = state.items.find(x => x.id === Number(id));
@@ -711,9 +836,9 @@ function closeShift() {
   act('shiftClose', u => {
     const float = num('shFloat'), counted = num('shCounted'), type = val('shType');
     if (!(float >= 0) || !(counted >= 0)) return fail('invalid');
-    const r = report(shiftStart());
+    const r = drawer();
     const expected = round2(float + r.methods.Cash.net);
-    state.shiftCloses.unshift({ id: uid('Z'), at: now(), type, label: type === 'Custom' ? val('shLabel').slice(0, 30) : '', closedBy: u.name, closedById: u.id,
+    state.shiftCloses.unshift({ id: uid('Z'), at: now(), till: TILL.id, tillName: TILL.name, type, label: type === 'Custom' ? val('shLabel').slice(0, 30) : '', closedBy: u.name, closedById: u.id,
       handover: val('shHandover'), float, counted, expected, variance: round2(counted - expected), methods: r.methods,
       cash: r.methods.Cash.sold, telebirr: r.methods.TeleBirr.sold, cbe: r.methods['CBE Birr'].sold, credit: r.credit, openCredit: openCreditTotal(), confirmedBy: '' });
     log('shiftClose', `${type} ${round2(counted - expected)}`);
@@ -816,19 +941,34 @@ function backupText() {
 function exportJson() {
   act('exportData', () => { state.lastBackupAt = now(); log('export', 'JSON'); download(`negash-backup-${stamp()}.json`, backupText(), 'application/json'); });
 }
-function exportCsv() {
-  act('exportData', u => {
-    if (u.role === 'it') return fail('denied');
-    const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-    const rows = [['id', 'date', 'product', 'qty', 'unit_price', 'discount', 'total', 'payment', 'customer', 'cashier', 'status', 'void_reason', 'refund_method']]
-      .concat(state.salesLog.map(s => [s.id, when(s.at), s.en, s.qty, s.price, s.discount || 0, s.total, s.payMethod || 'Cash', s.customer, s.cashier, s.voided ? 'voided' : (s.status || 'posted'), s.voidReason, s.refundMethod]));
-    download(`negash-sales-${stamp()}.csv`, '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
-    log('export', 'CSV');
+const DATASETS = ['sales', 'products', 'creditList', 'shifts', 'grnList', 'auditList'];
+function dataset(name) {
+  const nm = id => state.items.find(i => i.id === id)?.[state.lang] || '—';
+  return {
+    sales: () => [['no', 'date', 'product', 'qty', 'unit', 'discount', 'total', 'payment', 'ref', 'customer', 'cashier', 'status', 'reason'],
+      state.salesLog.map(s => [s.id, when(s.at), s[state.lang], s.qty, s.price, s.discount || 0, s.total, t(s.payMethod || 'Cash'), s.ref || '', s.customer || '', s.cashier || '', t(s.voided ? 'voided' : s.status === 'held' ? 'pending' : s.status || 'posted'), s.voidReason || ''])],
+    products: () => [['sku', 'barcode', 'product', 'price', 'qty', 'aisle'], state.items.map(i => [i.sku || '', i.barcode || '', i[state.lang], i.price, i.qty, i.aisle || ''])],
+    creditList: () => [['date', 'customer', 'product', 'balance', 'status'], state.credits.map(c => [when(c.at), c.customer, c[state.lang], c.balance, t(c.voided ? 'voided' : c.paid ? 'paid' : 'unpaid')])],
+    shifts: () => [['date', 'till', 'by', 'colSales', 'creditSales', 'float', 'expected', 'countedCash', 'shiftVar', 'confirmed'],
+      state.shiftCloses.map(z => [when(z.at), z.tillName || '', z.closedBy || '', round2((z.cash || 0) + (z.telebirr || 0) + (z.cbe || 0)), z.credit || 0, z.float ?? '', z.expected ?? '', z.counted ?? '', z.variance ?? '', z.confirmedBy || ''])],
+    grnList: () => [['date', 'no', 'supplier', 'invoice', 'product', 'qty', 'cost', 'by'], state.grns.flatMap(g => g.lines.map(l => [when(g.at), g.id, g.supplier, g.invoice, nm(l.itemId), l.qty, l.cost, g.by]))],
+    auditList: () => [['date', 'name', 'role', 'action', 'note'], state.audit.map(a => [when(a.at), a.name, a.role ? t(a.role) : '', t('a_' + a.action), a.detail])]
+  }[name]();
+}
+const allowedSet = (name, u = me()) => !!u && can('exportData', u) && u.role !== 'it' && (name !== 'auditList' || can('audit', u));
+function exportCsv(name) {
+  act('exportData', () => {
+    if (!allowedSet(name)) return fail('denied');
+    const cell = v => { let x = String(v ?? ''); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(x)) x = "'" + x; return `"${x.replace(/"/g, '""')}"`; };
+    const [heads, rows] = dataset(name);
+    download(`negash-${name}-${stamp()}.csv`, '\ufeff' + [heads.map(t), ...rows].map(r => r.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    log('export', 'CSV ' + name);
   });
 }
+function printSet(name) { if (allowedSet(name)) openModal({ type: 'table', id: name }); }
 function validBackup(d) {
   const n = x => typeof x === 'number' && Number.isFinite(x);
-  return !!d && Array.isArray(d.items) && d.items.length > 0 &&
+  return !!d && Array.isArray(d.items) &&
     d.items.every(i => i && n(i.id) && typeof i.am === 'string' && typeof i.en === 'string' && n(i.price) && n(i.qty)) &&
     LISTS.every(k => d[k] === undefined || (Array.isArray(d[k]) && d[k].every(x => x && typeof x === 'object'))) &&
     (d.salesLog || []).every(s => n(s.total) && n(s.qty) && typeof s.id === 'string');
@@ -843,6 +983,7 @@ function importData(event) {
     try { const p = JSON.parse(reader.result); data = p && p.app === STORAGE_KEY ? p.data : p; if (!validBackup(data)) throw 0; }
     catch { return alert(t('importBad')); }
     act('importData', () => {
+      if (SYNC.url) return fail('importSync');
       if (!confirm(t('importAsk'))) return false;
       try { localStorage.setItem(SAFETY_KEY, JSON.stringify(state)); } catch { return fail('saveFail'); }
       // Accounts, settings and the audit trail on this device are never overwritten.
@@ -875,22 +1016,28 @@ async function guardedReset(kind) {
     }
     const done = act('resetData', () => {
       const debt = openCreditTotal();
-      const warning = fill(kind === 'sales' ? 'salesWarn' : 'factoryWarn', { a: money(debt) });
+      const warning = fill(kind === 'factory' ? 'factoryWarn' : kind === 'demo' ? 'demoWarn' : 'salesWarn', { a: money(debt) }) + (SYNC.url && kind !== 'factory' ? '\n' + t('allDevices') : '');
       if (!confirm(warning + '\n\n' + t('resetFirst'))) return false;
       download(`negash-backup-before-${kind}-reset-${stamp()}.json`, backupText(), 'application/json');
       if (prompt(t('typeReset')) !== 'RESET') return false;
       x.failed = 0;
-      if (kind === 'sales') {
+      if (kind !== 'factory') {
         // Goods sold but not yet deducted have left the shelf, so deduct them first.
         state.salesLog.filter(s => s.stockPending && !s.voided).forEach(s => {
           const item = state.items.find(i => i.id === s.itemId);
           if (item) item.qty = round2(item.qty - s.qty);
         });
         Object.assign(state, { salesLog: [], credits: [], shiftCloses: [], cashMoves: [], orders: [], salesTotal: 0 });
+        if (kind === 'demo') {
+          const demo = defaultItems();
+          state.items = state.items.filter(i => !demo.some(d => d.id === i.id && d.en === i.en));
+          Object.assign(state, { grns: [], stockLog: [], priceRequests: [], complaints: [], expenses: [] });
+        }
         state.lastBackupAt = now();
-        log('resetSales', `open credit erased: ${debt} ETB`);
+        log(kind === 'demo' ? 'resetDemo' : 'resetSales', `open credit erased: ${debt} ETB`);
       } else {
         log('resetFactory', `open credit erased: ${debt} ETB`);
+        disconnectSync(); // never wipes the shared copy
         state = normalize({ lang: state.lang, audit: state.audit });
         try { localStorage.removeItem(SAFETY_KEY); localStorage.removeItem(CORRUPT_KEY); } catch {}
       }
@@ -904,20 +1051,30 @@ async function guardedReset(kind) {
 let openDoc = null;
 function docText() {
   if (!openDoc) return '';
+  const line = '------------------------------';
+  const join = a => a.filter(x => x !== null).join('\n');
   if (openDoc.type === 'sale') {
     const s = state.salesLog.find(x => x.id === openDoc.id); if (!s) return '';
-    return [t('title'), t('receipt'), '------------------------------', `${t('no')}: ${s.id}`, `${t('date')}: ${when(s.at)}`,
+    return join([t('title'), t('receipt'), line, `${t('no')}: ${s.id}`, `${t('date')}: ${when(s.at)}`,
       `${t('cashier')}: ${s.cashier || '—'}`, `${t('payment')}: ${t(s.payMethod || 'Cash')}${s.customer ? ' (' + s.customer + ')' : ''}`,
+      s.ref ? `${t('ref')}: ${s.ref}` : null,
       `${t('product')}: ${s[state.lang]}`, `${t('qty')}: ${s.qty}`, `${t('unit')}: ${money(s.price)} ETB`, s.discount ? `${t('discount')}: -${money(s.discount)}` : null,
-      '------------------------------', `${t('total')}: ${money(s.total)} ETB`, s.voided ? `${t('voided')}: ${s.voidReason || ''}` : null, '', t('thanks'), t('notFiscal')].filter(x => x !== null).join('\n');
+      line, `${t('total')}: ${money(s.total)} ETB`, s.voided ? `${t('voided')}: ${s.voidReason || ''}` : null, '', t('thanks'), t('notFiscal')]);
+  }
+  if (openDoc.type === 'grn') {
+    const g = state.grns.find(x => x.id === openDoc.id); if (!g) return '';
+    const costs = can('stockValue') || can('stock');
+    return join([t('title'), t('grn') + ' ' + g.id, `${t('date')}: ${when(g.at)}`, `${t('supplier')}: ${g.supplier}`, `${t('invoice')}: ${g.invoice || '—'}`, line,
+      ...g.lines.map(l => `${l[state.lang]}\n  ${l.qty}${costs && l.cost ? ` × ${money(l.cost)} = ${money(l.qty * l.cost)} ETB` : ''}`), line,
+      `${t('by')}: ${g.by}`, `${t('signature')}: ______________`]);
   }
   const z = state.shiftCloses.find(x => x.id === openDoc.id); if (!z) return '';
   const old = v => ({ sold: v || 0, repaid: 0, refunded: 0, net: v || 0 });
   const m = z.methods || { Cash: old(z.cash), TeleBirr: old(z.telebirr), 'CBE Birr': old(z.cbe) };
-  return [t('title'), 'Z-Report ' + z.id, `${t('date')}: ${when(z.at)}`, `${t('shiftType')}: ${z.type ? t(z.type) : '—'} ${z.label || ''}`, `${t('by')}: ${z.closedBy || '—'}`, `${t('handover')}: ${z.handover || '—'}`,
-    '------------------------------', ...METHODS.map(k => `${t(k)}\n  ${t('colSales')} ${money(m[k].sold)} | ${t('colRepaid')} ${money(m[k].repaid)}\n  ${t('colRefund')} ${money(m[k].refunded)} | ${t('colNet')} ${money(m[k].net)}`),
-    `${t('creditSales')}: ${money(z.credit)}`, '------------------------------', `${t('float')}: ${money(z.float)}`, `${t('expected')}: ${z.expected === undefined ? '—' : money(z.expected)}`,
-    `${t('countedCash')}: ${z.counted === undefined ? '—' : money(z.counted)}`, `${t('shiftVar')}: ${z.variance === undefined ? '—' : money(z.variance)}`, `${t('confirmed')}: ${z.confirmedBy || '—'}`].join('\n');
+  return join([t('title'), 'Z-Report ' + z.id, `${t('date')}: ${when(z.at)}`, `${t('till')}: ${z.tillName || '—'}`, `${t('shiftType')}: ${z.type ? t(z.type) : '—'} ${z.label || ''}`, `${t('by')}: ${z.closedBy || '—'}`, `${t('handover')}: ${z.handover || '—'}`,
+    line, ...METHODS.map(k => `${t(k)}\n  ${t('colSales')} ${money(m[k].sold)} | ${t('colRepaid')} ${money(m[k].repaid)}\n  ${t('colRefund')} ${money(m[k].refunded)} | ${t('colNet')} ${money(m[k].net)}`),
+    `${t('creditSales')}: ${money(z.credit)}`, line, `${t('float')}: ${money(z.float)}`, `${t('expected')}: ${z.expected === undefined ? '—' : money(z.expected)}`,
+    `${t('countedCash')}: ${z.counted === undefined ? '—' : money(z.counted)}`, `${t('shiftVar')}: ${z.variance === undefined ? '—' : money(z.variance)}`, `${t('confirmed')}: ${z.confirmedBy || '—'}`, '', `${t('signature')}: ______________`]);
 }
 function openReceipt(id) {
   const s = state.salesLog.find(x => x.id === id), u = me();
@@ -925,7 +1082,17 @@ function openReceipt(id) {
   openModal({ type: 'sale', id });
 }
 function openZ(id) { const z = state.shiftCloses.find(x => x.id === id); if (z && (can('shiftView') || z.closedById === sessionId)) openModal({ type: 'z', id }); }
-function openModal(d) { openDoc = d; $('receiptText').textContent = docText(); $('shareMsg').textContent = ''; $('receiptModal').classList.remove('hidden'); }
+function openModal(d) { openDoc = d; paintDoc(); $('shareMsg').textContent = ''; $('receiptModal').classList.remove('hidden'); }
+function paintDoc() {
+  const isTable = openDoc.type === 'table';
+  $('receiptText').classList.toggle('hidden', isTable);
+  $('reportHtml').classList.toggle('hidden', !isTable);
+  $('btnShare').classList.toggle('hidden', isTable);
+  $('receiptModal').querySelector('.modal-box').classList.toggle('wide', isTable);
+  if (!isTable) return void ($('receiptText').textContent = docText());
+  const [heads, rows] = dataset(openDoc.id);
+  $('reportHtml').innerHTML = `<h2>${esc(t('title'))}</h2><p>${esc(t('ds_' + openDoc.id))} · ${when(now())}</p>` + table(heads.map(t), rows.map(r => tds(...r.map(esc))));
+}
 function closeModal() { openDoc = null; $('receiptModal').classList.add('hidden'); }
 async function shareReceipt() {
   const text = docText();
@@ -959,19 +1126,19 @@ const TABS = [
   ['home', () => true], ['sell', () => can('sell')], ['sales', () => can('salesAll') || can('salesOwn')], ['products', () => can('lookup')],
   ['stock', () => can('stock') || can('addProduct')], ['approvals', () => can('approvals')], ['shift', () => can('shiftView') || can('shiftClose')],
   ['credit', () => can('creditView')], ['orders', () => can('orderView')], ['complaints', () => can('complaints')], ['finance', () => can('expenses')],
-  ['staff', () => can('staff')], ['audit', () => can('audit')], ['system', () => can('health')], ['backup', () => can('exportData')], ['settings', () => can('settings')]
+  ['staff', () => can('staff')], ['audit', () => can('audit')], ['system', () => can('health')], ['backup', () => can('exportData')], ['settings', () => can('settings')], ['guide', () => true]
 ];
 const VIEWS = {
   home(u) {
     let stats = '', extra = '';
     if (can('reportsDaily')) stats += stat(t('today'), money(report(startOf('day')).collected));
     if (can('reportsPeriod')) stats += stat(t('month'), money(report(startOf('month')).collected)) + stat(t('year'), money(report(startOf('year')).collected)) + stat(t('allTime'), money(state.salesTotal));
-    if (can('salesOwn')) stats += stat(t('myShift'), money(report(shiftStart(), u.id).collected));
+    if (can('salesOwn')) stats += stat(t('myShift'), money(drawer(u.id).collected));
     if (can('creditView') && u.role !== 'cashier') stats += stat(t('openCredit'), money(openCreditTotal()));
     if (can('stockValue')) stats += stat(t('stockVal'), money(state.items.reduce((a, i) => a + i.price * i.qty, 0)));
     stats += stat(t('items'), state.items.length);
     stats += stat(t('lowCount'), state.items.filter(i => available(i) <= LOW_LIMIT).length);
-    if (can('approvals')) stats += stat(t('pendingCount'), state.salesLog.filter(s => !s.voided && (s.status === 'held' || s.stockPending)).length + (can('approvePrice') ? state.priceRequests.filter(r => r.status === 'pending').length : 0));
+    if (can('approvals')) stats += stat(t('pendingCount'), state.salesLog.filter(s => !s.voided && (s.status === 'held' || s.stockPending || s.voidRequest)).length + (can('approvePrice') ? state.priceRequests.filter(r => r.status === 'pending').length : 0));
     if (can('reportsDaily')) extra += card(t('today'), methodTable(report(startOf('day'))));
     if (can('monitorStaff')) {
       const people = state.users.map(x => [x, report(startOf('day'), x.id)]).filter(([, r]) => r.collected || r.credit);
@@ -988,8 +1155,8 @@ const VIEWS = {
   },
   sell() {
     const o = loadedOrder;
-    return card(t('sell'), `<input type="hidden" id="saleOrder" value="${esc(o?.id || '')}">` + form(itemSelect('saleItem', o?.itemId), input('saleQty', t('qty'), 'number', `min="1" step="1" value="${o?.qty || 1}"`),
-      select('salePay', t('payment'), [...METHODS, 'Credit'].map(m => [m, t(m)])), input('saleCustomer', t('customer')),
+    return card(t('sell'), `<input type="hidden" id="saleOrder" value="${esc(o?.id || '')}">` + form(input('scanCode', t('scan'), 'text', 'autocomplete="off"'), big('scan', t('find'), '')) + form(itemSelect('saleItem', o?.itemId), input('saleQty', t('qty'), 'number', `min="1" step="1" value="${o?.qty || 1}"`),
+      select('salePay', t('payment'), [...METHODS, 'Credit'].map(m => [m, t(m)])), input('saleCustomer', t('customer')), input('saleRef', t('ref'), 'text', 'autocomplete="off" maxlength="30"'),
       state.settings.discount === 'approval' ? input('saleDiscount', t('discount'), 'number', 'min="0" step="0.01" value="0"') : `<span class="hint">${t('discountOff')}</span>`,
       big('recordSale', t('record')))) + lastSale();
   },
@@ -998,7 +1165,7 @@ const VIEWS = {
     const refund = (can('voidAny') || can('voidOwn')) ? form(select('refundMethod', t('refundMethod'), [['', t('sameMethod')], ...METHODS.map(m => [m, t(m)])])) : '';
     return card(t('sales'), refund + table([t('date'), t('product'), t('qty'), t('total'), t('payment'), t('by'), t('status'), ''], all.slice(0, salesLimit).map(s =>
       tds(when(s.at), esc(s[state.lang]), s.qty, money(s.total), t(s.payMethod || 'Cash'), esc(s.cashier || '—'), saleStatus(s),
-        (isPosted(s) ? btn('openReceipt', s.id, t('receiptBtn')) : '') + (mayVoid(s) ? ' ' + btn('voidSale', s.id, t('voidBtn'), 'danger') : '')))) +
+        (isPosted(s) ? btn('openReceipt', s.id, t('receiptBtn')) : '') + (s.voidRequest && !s.voided ? ' ' + badge('low', 'voidWaiting') : '') + (mayVoid(s) && !s.voidRequest ? ' ' + btn('voidSale', s.id, t('voidBtn'), 'danger') : '')))) +
       (all.length > salesLimit ? form(big('more', t('more'), '')) : ''));
   },
   products() {
@@ -1006,10 +1173,13 @@ const VIEWS = {
   },
   stock() {
     let out = '';
-    if (can('stock')) out += card(t('stockIn'), form(itemSelect('inItem'), input('inQty', t('qty'), 'number', 'min="1" step="1"'), big('stockIn', t('add'), 'amber'))) +
+    if (can('stock')) out += card(t('grn'), form(input('grnSupplier', t('supplier'), 'text', `value="${esc(grnHead.supplier)}"`), input('grnInvoice', t('invoice'), 'text', `value="${esc(grnHead.invoice)}"`)) +
+        form(itemSelect('grnItem'), input('grnQty', t('qty'), 'number', 'min="1" step="1"'), input('grnCost', t('cost'), 'number', 'min="0" step="0.01"'), big('grnAdd', t('addLine'), 'amber')) +
+        table([t('product'), t('qty'), t('cost'), ''], grnDraft.map((l, i) => tds(esc(l[state.lang]), l.qty, money(l.cost), btn('grnRemove', i, '✕', 'danger')))) + form(big('grnPost', t('postGrn')))) +
+      card(t('grnList'), table([t('date'), t('supplier'), t('invoice'), ''], state.grns.slice(0, 20).map(g => tds(when(g.at), esc(g.supplier), esc(g.invoice), btn('openGrn', g.id, t('view')))))) +
       card(t('stocktake'), form(itemSelect('countItem'), input('countQty', t('counted'), 'number', 'min="0" step="1"'), big('stocktake', t('saveCount')))) +
-      card(t('aisle'), form(itemSelect('aisleItem'), input('aisleName', t('aisle')), big('setAisle', t('setAisle'))));
-    if (can('addProduct')) out += card(t('newProduct'), form(input('npAm', t('nameAm')), input('npEn', t('nameEn')), input('npPrice', t('price'), 'number', 'min="0.01" step="0.01"'), input('npQty', t('initQty'), 'number', 'min="0" step="1"'), big('addProduct', t('add'))));
+      card(t('codes'), form(itemSelect('aisleItem'), input('skuCode', t('sku')), input('barCode', t('barcode')), input('aisleName', t('aisle')), big('setCodes', t('save'))));
+    if (can('addProduct')) out += card(t('newProduct'), form(input('npAm', t('nameAm')), input('npEn', t('nameEn')), input('npSku', t('sku')), input('npBar', t('barcode')), input('npPrice', t('price'), 'number', 'min="0.01" step="0.01"'), input('npQty', t('initQty'), 'number', 'min="0" step="1"'), big('addProduct', t('add'))));
     return out + card(t('stockHistory'), table([t('date'), t('product'), t('qty'), t('diff'), t('by')], state.stockLog.slice(0, 30).map(k => tds(when(k.at), nameOf(k.itemId), `${t(k.type)} ${k.qty}`, k.diff ?? '', esc(k.by)))));
   },
   approvals() {
@@ -1017,7 +1187,8 @@ const VIEWS = {
     const held = state.salesLog.filter(s => s.status === 'held' && !s.voided), pend = state.salesLog.filter(s => s.stockPending && !s.voided);
     const row = (s, actions) => tds(when(s.at), esc(s[state.lang]), s.qty, money(s.total) + (s.discount ? ` (-${money(s.discount)})` : ''), esc(s.cashier) + (s.customer ? ' / ' + esc(s.customer) : ''), actions);
     const heads = [t('date'), t('product'), t('qty'), t('total'), t('by'), ''];
-    let out = card(t('heldSales'), table(heads, held.map(s => row(s, can('approveDiscount') ? pair('approveSale', 'rejectSale', s.id) : badge('low', 'pending'))))) +
+    const voids = state.salesLog.filter(s => s.voidRequest && !s.voided);
+    let out = card(t('voidReqs'), table(heads, voids.map(s => row(s, `<div>${esc(s.voidRequest.reason)}</div>` + (can('voidAny') ? pair('approveVoid', 'rejectVoid', s.id) : badge('low', 'pending')))))) + card(t('heldSales'), table(heads, held.map(s => row(s, can('approveDiscount') ? pair('approveSale', 'rejectSale', s.id) : badge('low', 'pending'))))) +
       card(t('pendingStock'), table(heads, pend.map(s => row(s, btn('approveSale', s.id, t('approve'), 'primary')))) + `<p class="hint">${t('rejectStock')}</p>`);
     if (can('approvePrice')) out += card(t('priceReqs'), table([t('date'), t('product'), t('price'), t('by'), ''], state.priceRequests.filter(r => r.status === 'pending').map(r =>
       tds(when(r.at), r.type === 'price' ? nameOf(r.itemId) : esc(r.data[state.lang]), money(r.data.price), esc(r.by), pair('approveReq', 'rejectReq', r.id)))));
@@ -1025,8 +1196,8 @@ const VIEWS = {
   },
   shift(u) {
     let out = '';
-    if (can('shiftOwn')) out += card(t('myShift'), methodTable(report(shiftStart(), u.id)));
-    if (can('shiftView')) out += card(t('shiftNow'), methodTable(report(shiftStart())));
+    if (can('shiftOwn')) out += card(t('myShift'), methodTable(drawer(u.id)));
+    if (can('shiftView')) out += card(t('shiftNow'), methodTable(drawer()));
     if (can('shiftClose')) out += card(t('closeShift'), form(select('shType', t('shiftType'), ['Morning', 'Evening', 'Custom'].map(x => [x, t(x)]), new Date().getHours() < 14 ? 'Morning' : 'Evening'), input('shLabel', t('customName')),
       input('shFloat', t('float'), 'number', 'min="0" step="0.01" value="0"'), input('shCounted', t('countedCash'), 'number', 'min="0" step="0.01"'),
       select('shHandover', t('handover'), [['', '—'], ...state.users.filter(x => x.id !== u.id && ['cashier', 'supervisor', 'owner'].includes(x.role)).map(x => [x.name, x.name])]), big('closeShift', t('closeShift'), 'amber')));
@@ -1037,7 +1208,7 @@ const VIEWS = {
         btn('openZ', z.id, t('view')) + (can('shiftConfirm') && !z.confirmedBy && (z.closedById !== u.id || u.role === 'owner') ? ' ' + btn('confirmShift', z.id, t('confirm'), 'primary') : '')))));
   },
   credit() {
-    const method = can('creditSettle') ? form(select('repayMethod', t('repayMethod'), [['', t('choose')], ...METHODS.map(m => [m, t(m)])])) : '';
+    const method = can('creditSettle') ? form(select('repayMethod', t('repayMethod'), [['', t('choose')], ...METHODS.map(m => [m, t(m)])]), input('repayRef', t('ref'), 'text', 'maxlength="30"')) : '';
     return card(t('credit'), method + table([t('customer'), t('product'), t('balance'), t('status'), ''], state.credits.map(c =>
       tds(esc(c.customer), esc(c[state.lang]), money(c.balance), c.voided ? badge('unpaid', 'voided') : c.paid ? badge('paid', 'paid') : badge('unpaid', 'unpaid'),
         !c.paid && can('creditSettle') ? btn('settleCredit', c.id, t('settle'), 'primary') : ''))));
@@ -1075,17 +1246,21 @@ const VIEWS = {
   },
   system() {
     const used = JSON.stringify(state).length * 2 / (5 * 1024 * 1024) * 100;
-    return card(t('system'), table(['', ''], [tds(t('storage'), used.toFixed(1) + '%'), tds(t('lastBackup'), when(state.lastBackupAt)), tds(t('users'), state.users.length), tds(t('secure'), window.isSecureContext ? t('yes') : t('no2'))]));
+    return card(t('system'), table(['', ''], [tds(t('storage'), used.toFixed(1) + '%'), tds(t('lastBackup'), when(state.lastBackupAt)), tds(t('users'), state.users.length), tds(t('syncLbl'), esc(syncText())), tds(t('till'), esc(TILL.name)), tds(t('review'), reviewList().map(esc).join('<br>') || '—'), tds(t('secure'), window.isSecureContext ? t('yes') : t('no2'))]));
   },
   backup(u) {
-    return card(t('backup'), `<p class="hint">${t('backupHint')}</p>` + form(big('exportJson', t('exportJson')), u.role !== 'it' ? big('exportCsv', t('exportCsv'), '') : '', can('importData') ? big('pickFile', t('importJson'), '') : '')) +
+    const sets = DATASETS.filter(n => allowedSet(n, u));
+    return card(t('backup'), `<p class="hint">${t('backupHint')}</p>` + form(big('exportJson', t('exportJson')), can('importData') ? big('pickFile', t('importJson'), '') : '')) +
+      (sets.length ? card(t('csvTitle'), table(['', ''], sets.map(n => tds(t('ds_' + n), btn('exportCsv', n, 'CSV / Excel') + ' ' + btn('printSet', n, t('printPdf')))))) : '') +
       (can('resetData') ? card(t('reset'), form(input('rs_secret', t('ownerSecret'), 'password', 'autocomplete="current-password"')) +
         `<p class="hint">${t('salesHint')}</p>` + form(big('resetSales', t('resetSales'), 'danger')) +
+        `<p class="hint">${t('demoHint')}</p>` + form(big('resetDemo', t('resetDemo'), 'danger')) +
         `<p class="hint">${t('factoryHint')}</p>` + form(big('factoryReset', t('factoryReset'), 'danger'))) : '');
   },
+  guide() { return GUIDE.map(([title, steps]) => card(title[state.lang === 'en' ? 1 : 0], `<ol class="guide">${steps.map(x => `<li>${esc(x[state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ol>`)).join(''); },
   settings() {
     const s = state.settings, check = (id, label, on) => `<label class="check"><input type="checkbox" id="${id}"${on ? ' checked' : ''}> ${esc(label)}</label>`;
-    return card(t('settings'), `<p class="hint">${t('currency')}</p><h3>${t('optRoles')}</h3>` + ['gm', 'accountant', 'supervisor', 'floor'].map(r => check('st_' + r, `${t(r)} [${ROLES[r].flag}]`, s.roles[r])).join('') +
+    return syncCard() + card(t('reset'), `<p class="hint">${t('demoHint')}</p>` + form(big('toReset', t('resetDemo'), 'danger'))) + card(t('settings'), `<p class="hint">${t('currency')}</p><h3>${t('optRoles')}</h3>` + ['gm', 'accountant', 'supervisor', 'floor'].map(r => check('st_' + r, `${t(r)} [${ROLES[r].flag}]`, s.roles[r])).join('') +
       form(select('stDiscount', t('discountPolicy'), [['approval', t('withApproval')], ['disabled', t('disabled')]], s.discount), select('stStock', t('stockRule'), [['immediate', t('immediate')], ['pending', t('afterApproval')]], s.stockRule),
         input('stLimit', t('creditLimit'), 'number', `min="0" value="${esc(s.creditLimit)}"`), input('stVat', t('vat'), 'number', `min="0" max="99" value="${esc(s.vat)}"`)) +
       check('stIt', t('itConsent'), s.itConsent) + form(big('saveSettings', t('save'))));
@@ -1097,15 +1272,16 @@ function lastSale() {
 }
 function productTable() {
   const q = query.toLowerCase();
-  const rows = state.items.filter(i => (!lowOnly || available(i) <= LOW_LIMIT) && (!q || [i.am, i.en, i.aisle || ''].some(x => x.toLowerCase().includes(q))));
+  const rows = state.items.filter(i => (!lowOnly || available(i) <= LOW_LIMIT) && (!q || [i.am, i.en, i.aisle || '', i.sku || '', i.barcode || ''].some(x => x.toLowerCase().includes(q))));
   const priceBtn = i => can('priceEdit') ? btn('changePrice', i.id, t('editPrice')) : can('priceRequest') ? btn('changePrice', i.id, t('proposePrice')) : '';
-  return table([t('product'), t('price'), t('qty'), t('aisle'), t('status'), ''], rows.map(i => tds(esc(i[state.lang]), money(i.price), available(i), esc(i.aisle || '—'), available(i) <= LOW_LIMIT ? badge('low', 'low') : badge('ok', 'ok'), priceBtn(i))));
+  return table([t('product'), t('price'), t('qty'), t('aisle'), t('status'), ''], rows.map(i => tds(esc(i[state.lang]) + (i.sku || i.barcode ? `<div class="hint">${esc([i.sku, i.barcode].filter(Boolean).join(' · '))}</div>` : ''), money(i.price), available(i), esc(i.aisle || '—'), available(i) <= LOW_LIMIT ? badge('low', 'low') : badge('ok', 'ok'), priceBtn(i))));
 }
 function authView() {
   const notice = `<p class="hint">${t('demoAuth')}</p>`;
-  if (!state.users.length) return card(t('setupTitle'), `<p class="hint">${t('setupHint')}</p>` + form(input('su_name', t('name')), input('su_username', t('username'), 'text', 'autocomplete="username"'), input('su_email', t('email'), 'email'), input('su_secret', t('password'), 'password', 'autocomplete="new-password"'), big('setupOwner', t('createUser'))) + notice);
+  const brand = `<img class="auth-logo" alt="Negash" src="${document.querySelector('.logo').src}">`;
+  if (!state.users.length) return card(t('setupTitle'), brand + `<p class="hint">${t('setupHint')}</p>` + form(input('su_name', t('name')), input('su_username', t('username'), 'text', 'autocomplete="username"'), input('su_email', t('email'), 'email'), input('su_secret', t('password'), 'password', 'autocomplete="new-password"'), big('setupOwner', t('createUser'))) + notice) + joinCard();
   const pin = loginMode === 'pin';
-  return card(t('loginTitle'), `<div class="role-bar">${big('modePin', t('pinLogin'), pin ? 'active' : '')}${big('modePass', t('passLogin'), pin ? '' : 'active')}</div>` +
+  return card(t('loginTitle'), brand + `<div class="role-bar">${big('modePin', t('pinLogin'), pin ? 'active' : '')}${big('modePass', t('passLogin'), pin ? '' : 'active')}</div>` +
     form(input('lg_id', t(pin ? 'idOrPhone' : 'userOrEmail'), 'text', 'autocomplete="username"'), input('lg_secret', t(pin ? 'pin' : 'password'), 'password', `autocomplete="current-password"${pin ? ' inputmode="numeric"' : ''}`), big('login', t('signIn'))) + notice);
 }
 function changeView(u) {
@@ -1113,9 +1289,9 @@ function changeView(u) {
 }
 
 const ACTIONS = {
-  setupOwner, login, changeSecret, recordSale, stockIn, stocktake, setAisle, addProduct, closeShift, sendOrder, addComplaint, addExpense, createUser, saveSettings, exportJson, exportCsv, resetSales: () => guardedReset('sales'), factoryReset: () => guardedReset('factory'),
+  setupOwner, login, changeSecret, recordSale, grnAdd, grnRemove, grnPost, scan, stocktake, setCodes, addProduct, closeShift, sendOrder, addComplaint, addExpense, createUser, saveSettings, exportJson, exportCsv, printSet, joinSync, hostSync, saveTill, syncNow: () => sync(true), leaveSync, resetDemo: () => guardedReset('demo'), toReset: () => { tab = 'backup'; render(); window.scrollTo(0, 99999); }, resetSales: () => guardedReset('sales'), factoryReset: () => guardedReset('factory'),
   openReceipt, openZ, voidSale, settleCredit, changePrice, confirmShift, loadOrder, finishOrder, resolveComplaint, resetSecret, deleteUser,
-  approveSale: id => approveSale(id, true), rejectSale: id => approveSale(id, false), approveReq: id => decideRequest(id, true), rejectReq: id => decideRequest(id, false),
+  openGrn: id => { if (can('stock')) openModal({ type: 'grn', id }); }, approveVoid: id => decideVoid(id, true), rejectVoid: id => decideVoid(id, false), approveSale: id => approveSale(id, true), rejectSale: id => approveSale(id, false), approveReq: id => decideRequest(id, true), rejectReq: id => decideRequest(id, false),
   modePin: () => { loginMode = 'pin'; render(); }, modePass: () => { loginMode = 'password'; render(); },
   tab: id => { tab = id; salesLimit = 20; loadedOrder = null; render(); window.scrollTo(0, 0); },
   more: () => { salesLimit += 20; render(); }, lowToggle: () => { lowOnly = !lowOnly; render(); },
@@ -1124,6 +1300,7 @@ const ACTIONS = {
 };
 
 function render() {
+  dirty = false;
   document.documentElement.lang = state.lang;
   document.title = t('title');
   const u = me();
@@ -1135,6 +1312,7 @@ function render() {
   applyBackground();
   document.querySelector('.hero').classList.toggle('away', !!u && tab !== 'home');
   $('userBar').innerHTML = u ? `<span><strong>${esc(u.name)}</strong> · ${t(u.role)}</span>${btn('showChange', '', t('changeSecret'))}${btn('logout', '', t('signOut'))}` : '';
+  paintSync();
   if (!u) { closeModal(); $('tabs').innerHTML = ''; $('view').innerHTML = authView(); return; }
   if (u.mustChange || showChange) { $('tabs').innerHTML = ''; $('view').innerHTML = changeView(u); return; }
   const visible = TABS.filter(([, ok]) => ok());
@@ -1142,7 +1320,7 @@ function render() {
   $('tabs').innerHTML = visible.map(([k]) => `<button type="button" class="${k === tab ? 'active' : ''}" data-act="tab" data-id="${k}">${t(k)}</button>`).join('');
   const consent = u.role === 'it' && !state.settings.itConsent ? card('', `<p class="hint">${t('consentNeeded')}</p>`) : '';
   $('view').innerHTML = consent + VIEWS[tab](u);
-  if (openDoc) $('receiptText').textContent = docText();
+  if (openDoc) paintDoc();
 }
 
 function toggleLang() { refresh(); state.lang = state.lang === 'am' ? 'en' : 'am'; saveState(); render(); }
@@ -1161,8 +1339,205 @@ document.addEventListener('input', e => { if (e.target.id === 'search') { query 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeModal();
   if (e.key === 'Enter' && e.target.id === 'lg_secret') login();
+  if (e.key === 'Enter' && e.target.id === 'scanCode') { e.preventDefault(); scan(); }
 });
 window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { refresh(); render(); } });
+
+// ---------- multi-device sync (offline first) ----------
+// Each save becomes a small change set. The server only keeps them in order;
+// stock and totals travel as differences, so two tills never overwrite each other.
+const SYNC_STORE = 'negash_sync', TILL_STORE = 'negash_till';
+const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+function loadTill() {
+  const till = readJson(TILL_STORE, null) || { id: uid('T'), name: 'Till 1' };
+  try { localStorage.setItem(TILL_STORE, JSON.stringify(till)); } catch {}
+  return till;
+}
+var TILL = loadTill();
+var SYNC = readJson(SYNC_STORE, { url: '', key: '', cursor: 0, outbox: [] });
+var dirty = false, syncBusy = false, syncState = '';
+const COLS = ['items', ...LISTS];
+const saveSync = () => localStorage.setItem(SYNC_STORE, JSON.stringify(SYNC));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+function diff(a, b) {
+  const out = [];
+  COLS.forEach(c => {
+    const old = new Map((a[c] || []).map(r => [r.id, r]));
+    (b[c] || []).forEach(r => {
+      const o = old.get(r.id); old.delete(r.id);
+      if (!o) return out.push({ c, id: r.id, add: r });
+      const set = {};
+      Object.keys(r).forEach(k => { if (!(c === 'items' && k === 'qty') && !same(r[k], o[k])) set[k] = r[k]; });
+      const ch = { c, id: r.id };
+      if (Object.keys(set).length) ch.set = set;
+      if (c === 'items' && r.qty !== o.qty) ch.dq = round2(r.qty - o.qty);
+      if (ch.set || ch.dq) out.push(ch);
+    });
+    old.forEach((_, id) => out.push({ c, id, del: 1 }));
+  });
+  const dt = round2((b.salesTotal || 0) - (a.salesTotal || 0));
+  if (dt) out.push({ dt });
+  if (b.settings && !same(a.settings, b.settings)) out.push({ settings: b.settings });
+  return out;
+}
+// own = a change this device already made: replay its field values only.
+function apply(target, changes, own) {
+  changes.forEach(ch => {
+    if (ch.settings) return void (target.settings = ch.settings);
+    if (ch.dt !== undefined) { if (!own) target.salesTotal = round2(target.salesTotal + ch.dt); return; }
+    if (!COLS.includes(ch.c)) return;
+    const list = target[ch.c] || (target[ch.c] = []);
+    const i = list.findIndex(r => r.id === ch.id);
+    if (ch.del) { if (i >= 0) list.splice(i, 1); return; }
+    if (ch.add) { if (i < 0 && !own) list.push(JSON.parse(JSON.stringify(ch.add))); return; }
+    if (i < 0) return;
+    if (ch.set) Object.assign(list[i], ch.set);
+    if (ch.dq && !own) list[i].qty = round2(list[i].qty + ch.dq);
+  });
+}
+const tidy = st => {
+  LISTS.forEach(k => { if (k !== 'users' && st[k]) st[k].sort((a, b) => String(b.at).localeCompare(String(a.at))); });
+  st.items.sort((a, b) => a.id - b.id);
+};
+const changeSet = changes => ({ id: uid('X') + uid(''), device: TILL.id, changes });
+function queueChange(beforeRaw) {
+  if (!SYNC.url) return;
+  SYNC = readJson(SYNC_STORE, SYNC);
+  const before = beforeRaw ? normalize(JSON.parse(beforeRaw)) : blankShop();
+  const changes = diff(before, state);
+  if (!changes.length) return;
+  SYNC.outbox.push(changeSet(changes));
+  try { saveSync(); } catch { alert(t('saveFail')); }
+  setTimeout(() => sync(), 300);
+}
+const blankShop = () => normalize({ lang: state.lang, items: [], settings: defaultSettings() });
+async function call(url, body) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+  try {
+    // No custom headers: Apps Script then accepts the request without a CORS preflight.
+    const res = await fetch(url, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'server');
+    return data;
+  } finally { clearTimeout(timer); }
+}
+async function sync(manual) {
+  if (!SYNC.url || syncBusy) return;
+  if (!navigator.onLine) { syncState = 'offline'; return paintSync(); }
+  syncBusy = true; syncState = 'syncing'; paintSync();
+  let changed = false;
+  try {
+    for (let round = 0; round < 200; round++) {
+      SYNC = readJson(SYNC_STORE, SYNC);
+      const batch = SYNC.outbox.slice(0, 20), url = SYNC.url;
+      const data = await call(url, { key: SYNC.key, cursor: SYNC.cursor, ops: batch });
+      SYNC = readJson(SYNC_STORE, SYNC);
+      if (SYNC.url !== url) return;
+      const sent = new Set(batch.map(o => o.id));
+      SYNC.outbox = SYNC.outbox.filter(o => !sent.has(o.id));
+      if (data.ops.length) {
+        refresh();
+        data.ops.forEach(o => apply(state, o.changes, o.device === TILL.id));
+        SYNC.outbox.forEach(o => apply(state, o.changes, true));
+        tidy(state);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        changed = true;
+      }
+      SYNC.cursor = data.cursor; SYNC.lastAt = now(); saveSync();
+      if (!data.more && !SYNC.outbox.length) break;
+    }
+    syncState = 'ok';
+  } catch (e) { syncState = navigator.onLine ? 'error' : 'offline'; if (manual) alert(t('syncErr') + ': ' + e.message); }
+  finally {
+    syncBusy = false;
+    // Do not wipe a half-filled form.
+    if (changed && !dirty && !openDoc) render(); else paintSync();
+  }
+}
+function syncText() {
+  if (!SYNC.url) return t('syncOff');
+  const n = SYNC.outbox.length, wait = n ? ` · ${n} ${t('waiting')}` : '';
+  if (!navigator.onLine || syncState === 'offline') return t('offline') + wait;
+  if (syncState === 'syncing') return t('syncing');
+  if (syncState === 'error') return t('syncErr') + wait;
+  return n ? `${t('waiting')}: ${n}` : `${t('syncOk')} ${SYNC.lastAt ? when(SYNC.lastAt).slice(11) : ''}`;
+}
+function paintSync() {
+  const el = $('syncChip');
+  el.textContent = '● ' + syncText();
+  el.className = !SYNC.url ? 'off' : syncState === 'error' || !navigator.onLine || syncState === 'offline' || SYNC.outbox.length ? 'warn' : 'good';
+}
+function reviewList() {
+  const out = state.items.filter(i => i.qty < 0).map(i => `${t('negStock')} ${i[state.lang]} (${i.qty})`);
+  const seen = {};
+  state.cashMoves.forEach(m => { const k = m.type + m.saleId; seen[k] = (seen[k] || 0) + 1; if (seen[k] === 2) out.push(`${t('twice')} ${m.saleId}`); });
+  state.salesLog.forEach(x => { if (x.ref) { const k = x.payMethod + x.ref; seen[k] = (seen[k] || 0) + 1; if (seen[k] === 2) out.push(`${t('twice')} ${x.ref}`); } });
+  return out;
+}
+const needsRef = m => m === 'TeleBirr' || m === 'CBE Birr';
+const refUsed = (m, ref) => state.salesLog.some(x => x.payMethod === m && x.ref === ref && x.status !== 'rejected') || state.cashMoves.some(x => x.method === m && x.ref === ref);
+const owedBy = name => state.credits.filter(c => !c.paid && c.customer.trim().toLowerCase() === name.toLowerCase()).reduce((a, c) => a + c.balance, 0) +
+  state.salesLog.filter(x => x.status === 'held' && x.payMethod === 'Credit' && x.customer.toLowerCase() === name.toLowerCase()).reduce((a, x) => a + x.total, 0);
+
+const syncFields = () => form(input('sy_url', t('syncUrl'), 'url', 'autocomplete="off"'), input('sy_key', t('syncKey'), 'password', 'autocomplete="off"'));
+function joinCard() { return card(t('syncTitle'), `<p class="hint">${t('syncHint')}</p>` + syncFields() + form(big('joinSync', t('join'), 'amber'))); }
+function syncCard() {
+  const till = form(input('tillName', t('till'), 'text', `value="${esc(TILL.name)}" maxlength="30"`), big('saveTill', t('save'), ''));
+  return card(t('syncTitle'), `<p class="hint">${t('syncHint')}</p><p><strong>${esc(syncText())}</strong></p>` + till +
+    (SYNC.url ? form(big('syncNow', t('syncNow')), big('leaveSync', t('leave'), 'danger'))
+      : syncFields() + form(big('hostSync', t('host')), big('joinSync', t('join'), 'amber'))));
+}
+function saveTill() { if (!can('settings') || !val('tillName')) return; TILL.name = val('tillName'); localStorage.setItem(TILL_STORE, JSON.stringify(TILL)); toast(t('saved')); render(); }
+function syncInput() {
+  const url = val('sy_url'), key = val('sy_key');
+  if (!/^https:\/\/script\.google\.com\//.test(url) || key.length < 12) { alert(t('badSync')); return null; }
+  return { url, key };
+}
+async function hostSync() {
+  if (!can('settings') || SYNC.url) return;
+  const cfg = syncInput(); if (!cfg) return;
+  try {
+    const data = await call(cfg.url, { key: cfg.key, cursor: 0, ops: [] });
+    if (data.cursor) return alert(t('hostBusy'));
+    refresh();
+    SYNC = { ...cfg, cursor: 0, outbox: [changeSet(diff(blankShop(), state).concat({ settings: state.settings }))] };
+    saveSync(); log('sync', 'start'); saveState();
+    await sync(true); render();
+  } catch (e) { alert(t('syncErr') + ': ' + e.message); }
+}
+async function joinSync() {
+  refresh();
+  if (state.users.length && !can('settings')) return alert(t('denied'));
+  const cfg = syncInput(); if (!cfg) return;
+  try {
+    const shop = blankShop(); let cursor = 0, more = true;
+    while (more) {
+      const data = await call(cfg.url, { key: cfg.key, cursor, ops: [] });
+      data.ops.forEach(o => apply(shop, o.changes, false));
+      cursor = data.cursor; more = data.more;
+    }
+    if (!shop.users.length) return alert(t('joinEmpty'));
+    refresh();
+    if (state.users.length || state.salesLog.length) {
+      if (!confirm(t('joinWarn'))) return;
+      download(`negash-backup-before-join-${stamp()}.json`, backupText(), 'application/json');
+      try { localStorage.setItem(SAFETY_KEY, JSON.stringify(state)); } catch {}
+    }
+    tidy(shop); shop.lang = state.lang;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(shop));
+    SYNC = { ...cfg, cursor, outbox: [], lastAt: now() }; saveSync();
+    if (TILL.name === 'Till 1') { TILL.name = 'Till ' + TILL.id.slice(-3); localStorage.setItem(TILL_STORE, JSON.stringify(TILL)); }
+    setSession(null); refresh(); syncState = 'ok'; tab = 'home'; render();
+  } catch (e) { alert(t('syncErr') + ': ' + e.message); }
+}
+function disconnectSync() { SYNC = { url: '', key: '', cursor: 0, outbox: [] }; syncState = ''; try { localStorage.removeItem(SYNC_STORE); } catch {} }
+function leaveSync() { if (can('settings') && confirm(t('leaveAsk'))) { disconnectSync(); render(); } }
+document.addEventListener('input', e => { if (e.target.id !== 'search') dirty = true; });
+window.addEventListener('online', () => sync());
+window.addEventListener('offline', () => paintSync());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+setInterval(() => sync(), 20000);
 
     // ---- Storefront artwork (inline SVG, works offline) ----
     const COLORS = ['#0b6664', '#d97706', '#f2b134', '#2f8f5b', '#c2483a', '#1d7f9e', '#8a5a2b', '#e8743b'];
@@ -1278,6 +1653,8 @@ window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { refresh()
 
 drawScene();
 render();
+sync();
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
   </script>
 </body>
 </html>
